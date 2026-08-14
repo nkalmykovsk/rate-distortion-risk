@@ -1,0 +1,42 @@
+155 /app/fc-pilot/analysis/checkpoint_hashes_v4.txt
+            codec   n  auroc_e0  auroc_S
+   codlite_0_0039 867   0.99941  0.76606
+   codlite_0_0156 867   0.99971  0.86205
+   codlite_0_0312 867   0.99968  0.90299
+   codlite_0_1250 867   0.99692  0.92589
+      mbt2018m_q1 867   0.99804  0.80644
+        msillm_q1 867   0.99915  0.89820
+ stablecodec_ft16 867   0.99934  0.90819
+ stablecodec_ft32 867   0.99997  0.90452
+  stablecodec_ft4 867   0.99898  0.91376
+  stablecodec_ft8 867   0.99926  0.91366
+stablecodec_ft8it 867   0.99926  0.91366
+min e0 AUROC: 0.99692
+downloading COCO annotations (~241 MB)...
+ image_id        file_name                                                     flickr_url                                               coco_url  license_id                                                license
+   315492 000000315492.jpg http://farm9.staticflickr.com/8360/8286443047_b2755b5948_z.jpg http://images.cocodataset.org/val2017/000000315492.jpg           4                                Attribution (CC BY 2.0)
+   170191 000000170191.jpg http://farm4.staticflickr.com/3127/2769804970_7ca76c314f_z.jpg http://images.cocodataset.org/val2017/000000170191.jpg           1 Attribution-NonCommercial-ShareAlike (CC BY-NC-SA 2.0)
+    90284 000000090284.jpg http://farm4.staticflickr.com/3595/3591078425_be6b5caa3d_z.jpg http://images.cocodataset.org/val2017/000000090284.jpg           4                                Attribution (CC BY 2.0)
+   370813 000000370813.jpg http://farm4.staticflickr.com/3039/2342983642_aeb29c23c0_z.jpg http://images.cocodataset.org/val2017/000000370813.jpg           1 Attribution-NonCommercial-ShareAlike (CC BY-NC-SA 2.0)
+   288062 000000288062.jpg    http://farm1.staticflickr.com/94/271414658_7f851f9355_z.jpg http://images.cocodataset.org/val2017/000000288062.jpg           3   Attribution-NonCommercial-NoDerivs (CC BY-NC-ND 2.0)
+   541634 000000541634.jpg http://farm6.staticflickr.com/5529/9471702865_6cf3a45fde_z.jpg http://images.cocodataset.org/val2017/000000541634.jpg           4                                Attribution (CC BY 2.0)
+[20:47:41] driver v3 start: ckpt=ft8 tag=ft8it2 driver_sha256=c32e7a130040be3b436c82d8e881cfc481c2dfbe1f86c2595874165d30d535cb
+[20:48:35] variants ok
+[20:48:35] compress original <- /app/fc-pilot/variants/original
+[20:52:38] compress gauss1 <- /app/fc-pilot/variants/gauss1
+[20:56:43] compress jpeg95 <- /app/fc-pilot/variants/jpeg95
+[21:00:45] compress bright_p1 <- /app/fc-pilot/variants/bright_p1
+[21:04:49] compress bright_m1 <- /app/fc-pilot/variants/bright_m1
+[21:08:53] compress shift1 <- /app/fc-pilot/variants/shift1
+[21:12:57] compress resize1 <- /app/fc-pilot/variants/resize1
+[21:17:09] compress holdout_jpeg90 <- /app/fc-pilot/variants/holdout_jpeg90
+[21:21:12] compress det2 <- /app/fc-pilot/variants/original
+[21:25:15] compress gen2 <- /app/fc-pilot/sc_out_ft8it2/original/rec
+[21:29:25] verify post_compress
+[21:29:25] runs layout
+[21:29:32] det/Hamming + manifest
+[21:29:57] measure
+[21:34:21] postdec
+[21:35:36] verify post_manifest
+[21:35:37] SC V3 ALL DONE (ft8 -> ft8it2)
+[21:35:37] R8 ALL DONE

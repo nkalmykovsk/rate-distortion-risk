@@ -1,0 +1,130 @@
+# Rate–Distortion–Risk: False Certainty in Deterministic Generative Image Codecs
+
+Code, measurements, and reproducibility package for the paper
+**"Rate–Distortion–Risk: Certified Deployment of Deterministic Generative Image
+Codecs"** (N. I. Kalmykov, A.-H. Phan).
+
+Deterministic generative image codecs (one-step diffusion, GAN) decode a
+single, confident reconstruction. This confidence is unwarranted:
+**imperceptible benign perturbations of the source (sensor noise of 1/255, a
+JPEG-95 resave, ±1 % exposure, a one-pixel shift, a resampling) cross
+quantization boundaries and yield semantically different, equally plausible
+reconstructions.** We call this *false certainty*: the receiver sees zero
+apparent uncertainty while the actual uncertainty is large. The paper measures
+it at the encoder, certifies deployment around it with conformal risk control,
+and ships a 132-byte error map that localizes the damage.
+
+## The problem, on real images
+
+Each strip below: the **input**, the **shipped reconstruction** `C(x)`, and
+reconstructions of the *same image* under imperceptible perturbations. Every
+reconstruction is a fully confident, deterministic output of the same codec at
+the same rate; the differences between them are content the codec invented.
+
+### A different scene per re-encode (CoD-Lite, 0.0039 bpp)
+![scene invention](gallery/01_scene_invention_codlite0039.jpg)
+The child and the room are re-invented differently in every orbit member
+(orbit spread S = 0.60: the highest in the corpus).
+
+### A different person (CoD-Lite, 0.0039 bpp)
+![identity change](gallery/02_identity_change_codlite0039.jpg)
+The young man becomes an elderly person; the resampled input decodes to yet
+another identity. Any downstream consumer of such reconstructions inherits this
+instability silently.
+
+### Text becomes confident pseudo-glyphs (CoD-Lite, 0.0039 bpp)
+![text pseudo-glyphs](gallery/03_text_pseudoglyphs_codlite0039.jpg)
+"adidas" is replaced by a *different* set of invented glyphs in each member:
+OCR character error rate is 1.0, i.e., every reading is wrong, and every
+reading is different (paper, E1).
+
+### A crowd that dissolves differently every time (CoD-Lite, 0.0039 bpp)
+![crowd](gallery/04_crowd_dissolves_codlite0039.jpg)
+Hundreds of people and umbrellas become different abstract textures per
+member. Note that the shipped reconstruction *looks* plausible (the
+sender-side error `e0` = 0.25 is low, vs the 0.40 tier median). This is the "fragile-but-looks-fine" subpopulation the
+orbit diagnostic exposes.
+
+### Object identity morphs (CoD-Lite, 0.0039 bpp)
+![object morph](gallery/05_object_morph_codlite0039.jpg)
+The skateboard-and-shoe becomes a different sculpture-like object per member.
+
+### The same phenomenon in an independent one-step diffusion codec (StableCodec, 0.029 bpp)
+![stablecodec people](gallery/06_people_reinvented_stablecodec.jpg)
+The two people on the boat are re-drawn (pose and limbs differ per orbit
+member) while every reconstruction stays perfectly plausible. Two architecturally unrelated
+diffusion codecs show the same heavy-tailed instability (paper, E1: 38.2 % vs
+43.8 % of images above the MSE codec's 95th percentile at the adjacent rate), and
+the certification protocol replicates on a full four-rate StableCodec ladder
+(0.0078–0.029 bpp): naive per-tier calibration violates every target by
+1.9–2.2×, the α/M budget certifies marginal harm 0.004/0.029/0.060 ≤ α (empirical
+fallback-inclusive total 0.007/0.031/0.061, above α in 1/40 splits per
+level).
+
+### And in a GAN codec (MS-ILLM, 0.053 bpp)
+![gan dish](gallery/07_dish_reinvented_msillm.jpg)
+The dish contents are re-invented per member: the phenomenon is generative,
+not diffusion-specific.
+
+**Determinism is the disguise, not the cure.** Every codec above is
+bit-exactly deterministic: two independent encodes give identical bitstreams
+on all 867 images at every rate, and identical decoded pixels at all primary
+rates (at the lowest auxiliary ladder rate, 0.0078 bpp, one image of 867 decodes
+with an exactly-±1-of-255 difference on 7,401 pixels while its bitstream is
+bit-identical, GPU nondeterminism in the decoder; artifact:
+`analysis/pixel_delta_ft32_0462.npz`). The instability
+lives in the input neighborhood, not in the sampler.
+
+### Task-grounded check: do detected objects flip across the orbit?
+
+DETR detections on `C(x)` vs `C(x + noise 1/255)` (pixel-aligned member;
+class + IoU ≥ 0.5 matching, score ≥ 0.7; images with ≥ 1 object):
+
+| codec | bpp | median task-F1 change | ≥ 1 object changed |
+|---|---|---|---|
+| CoD-Lite | 0.0039 | 0.200 | 64.5 % |
+| CoD-Lite | 0.0312 | 0.143 | 61.3 % |
+| StableCodec | 0.029 | **0.222** | 68.2 % |
+| MS-ILLM (GAN) | 0.053 | 0.125 | 59.5 % |
+| mbt2018-mean (MSE) | 0.164 | **0.034** | 50.9 % |
+| JPEG | 0.389 | 0.122 | 60.2 % |
+
+An imperceptible input change flips the *detected object set* of generative
+reconstructions 3.6–6.4× more (median) than for the MSE-optimized neural
+codec.
+Caveats we keep visible: part of the "any change" floor (~51 % even for MSE)
+is detector jitter on borderline objects; JPEG's 0.122 reflects noise moving
+its visible block artifacts, a different failure mode from confident content
+replacement. Full per-image tables: `analysis/task_orbit_*.csv`.
+
+## What the paper does about it
+
+1. **Measures** the instability at the encoder from K re-encodings of a benign
+   orbit (finite-sample quantile bound).
+2. **Certifies deployment**: conformal risk control over a rate ladder
+   (ship / escalate / MSE-fallback) bounds the marginal semantic harm of
+   shipped generative content at any target α under exchangeability, naive
+   per-tier calibration violates α by up to 2.3×, an α/M budget restores
+   exactness, on both the CoD-Lite and the StableCodec four-rate ladders.
+   The certified policy delivers 0.017 bpp at α = 0.05: 9.7× fewer bits than
+   the MSE codec at half the delivered risk.
+3. **Ships the receiver's missing uncertainty signal**: the sender's 4-bit
+   16×16 direct-error map (132 B/image) localizes DINOv2-defined delivered
+   errors in the tested setting at AUROC 0.986.
+
+## Repository layout
+
+```
+harness/    all experiment code (see README_REPRO.md for the pipeline order)
+analysis/   per-experiment CSVs (benches, ablations, quantization, hashes)
+runs/       per-codec measures/manifest/postdec tables (867 images each)
+gallery/    the strips above + candidates.csv (S_max/e0 per pick)
+logs/       successful end-to-end run logs
+```
+
+Environment, checkpoint sha256 hashes, and the exact reproduction order are in
+`README_REPRO.md` and `analysis/checkpoint_hashes_v4.txt`.
+
+## Citation
+
+Paper under review; citation will appear here.

@@ -1,0 +1,6 @@
+codec,n_withobj,tc_med,frac_anychange,auroc_e0,auroc_rp
+codlite_0_0039,725,0.7143,0.88,,
+codlite_0_0312,725,0.4286,0.7959,,
+stablecodec_ft4,725,0.3333,0.7655,,
+msillm_q1,725,0.4762,0.8207,,
+mbt2018m_q1,725,0.4545,0.8455,,

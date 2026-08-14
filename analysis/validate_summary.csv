@@ -1,0 +1,5 @@
+tier,clip_cut_pct,clip_improved_frac,p_wilcoxon_clip,p_wilcoxon_dino,dpsnr_mean_db,best_fixed_variant,clip_best_fixed_mean,clip_adaptive_mean,winner_default_frac,auroc_cross_metric_fragility,lpips_cut_pct
+codlite_0_0039,3.41,0.516,1.922282280909476e-09,2.6928771911553334e-129,0.024,original,0.2228,0.2152,0.103,0.743,
+codlite_0_0156,2.87,0.502,0.00018180890521167075,8.725748730604097e-130,0.034,bright_p1,0.115,0.1122,0.099,0.709,
+codlite_0_0312,1.58,0.493,0.005192821994822472,9.620075763824326e-132,0.026,gauss1,0.0718,0.0709,0.085,0.675,-1.88
+codlite_0_1250,-0.94,0.451,0.8866091081501906,2.2483476536488815e-133,-0.12,bright_p1,0.0326,0.0331,0.074,0.668,

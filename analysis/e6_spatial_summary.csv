@@ -1,0 +1,6 @@
+,rho_UE,rho_UE,auroc_U,auroc_U,auroc_B,auroc_B,auroc_Uc,auroc_Uc
+,mean,std,mean,std,mean,std,mean,std
+tier,,,,,,,,
+codlite_0_0039,0.528,0.184,0.748,0.109,0.831,0.08,0.74,0.111
+codlite_0_0312,0.637,0.139,0.831,0.078,0.941,0.033,0.823,0.081
+mbt2018m_q1,0.462,0.185,0.764,0.083,0.892,0.065,0.773,0.088

@@ -1,0 +1,7 @@
+image_id,file_name,flickr_url,coco_url,license_id,license
+315492,000000315492.jpg,http://farm9.staticflickr.com/8360/8286443047_b2755b5948_z.jpg,http://images.cocodataset.org/val2017/000000315492.jpg,4,Attribution (CC BY 2.0)
+170191,000000170191.jpg,http://farm4.staticflickr.com/3127/2769804970_7ca76c314f_z.jpg,http://images.cocodataset.org/val2017/000000170191.jpg,1,Attribution-NonCommercial-ShareAlike (CC BY-NC-SA 2.0)
+90284,000000090284.jpg,http://farm4.staticflickr.com/3595/3591078425_be6b5caa3d_z.jpg,http://images.cocodataset.org/val2017/000000090284.jpg,4,Attribution (CC BY 2.0)
+370813,000000370813.jpg,http://farm4.staticflickr.com/3039/2342983642_aeb29c23c0_z.jpg,http://images.cocodataset.org/val2017/000000370813.jpg,1,Attribution-NonCommercial-ShareAlike (CC BY-NC-SA 2.0)
+288062,000000288062.jpg,http://farm1.staticflickr.com/94/271414658_7f851f9355_z.jpg,http://images.cocodataset.org/val2017/000000288062.jpg,3,Attribution-NonCommercial-NoDerivs (CC BY-NC-ND 2.0)
+541634,000000541634.jpg,http://farm6.staticflickr.com/5529/9471702865_6cf3a45fde_z.jpg,http://images.cocodataset.org/val2017/000000541634.jpg,4,Attribution (CC BY 2.0)

@@ -1,0 +1,54 @@
+/usr/local/lib/python3.10/dist-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+codlite_0_0039 0
+codlite_0_0039 200
+codlite_0_0039 400
+codlite_0_0039 600
+codlite_0_0039 800
+SUMMARY codlite_0_0039: n=867 AUROC float=0.9891 4bit=0.9858 raw=132B zlib=142.7B bpp_raw=0.00403
+codlite_0_0312 0
+codlite_0_0312 200
+codlite_0_0312 400
+codlite_0_0312 600
+codlite_0_0312 800
+SUMMARY codlite_0_0312: n=867 AUROC float=0.9868 4bit=0.9847 raw=132B zlib=134.6B bpp_raw=0.00403
+manifest v3: 6936 rows, recon_gen2 copied 867
+det frac: 1.0 | gen2 ham med: 0.4906
+variant
+bright_m1    0.4889
+bright_p1    0.4880
+gauss1       0.4895
+jpeg95       0.4898
+resize1      0.4906
+shift1       0.4900
+Name: ham_vs_orig, dtype: float64
+SUMMARY ft32: det bit 867/867 pix 866/867 bpp=0.0078 manifest 6936 rows
+SUMMARY ft16: det bit 867/867 pix 867/867 bpp=0.0134 manifest 6936 rows
+SUMMARY ft8: det bit 867/867 pix 867/867 bpp=0.0203 manifest 6936 rows
+559 /app/fc-pilot/analysis/checkpoint_hashes_v4.txt
+          codec  frac_full  frac_no_gauss
+ codlite_0_0039      96.54          96.54
+ codlite_0_0156      74.97          74.97
+ codlite_0_0312      43.83          43.83
+ codlite_0_1250       8.42           8.42
+stablecodec_ft4      38.18          37.60
+      msillm_q1      38.64          38.64
+no-gauss tails: SC 37.60% vs CoD 43.83%; McNemar discordant 104/50, p~3.23e-05
+[17:35:25] driver v3 start: ckpt=ft8 tag=ft8it
+[17:36:19] variants ok
+[17:36:19] compress original <- /app/fc-pilot/variants/original
+[17:40:23] compress gauss1 <- /app/fc-pilot/variants/gauss1
+[17:44:30] compress jpeg95 <- /app/fc-pilot/variants/jpeg95
+[17:48:34] compress bright_p1 <- /app/fc-pilot/variants/bright_p1
+[17:52:37] compress bright_m1 <- /app/fc-pilot/variants/bright_m1
+[17:56:41] compress shift1 <- /app/fc-pilot/variants/shift1
+[18:00:44] compress resize1 <- /app/fc-pilot/variants/resize1
+[18:04:56] compress holdout_jpeg90 <- /app/fc-pilot/variants/holdout_jpeg90
+[18:08:58] compress det2 <- /app/fc-pilot/variants/original
+[18:13:02] compress gen2 <- /app/fc-pilot/sc_out_ft8it/original/rec
+[18:17:10] runs layout
+[18:17:17] det/Hamming + manifest
+[18:17:42] measure
+[18:22:06] postdec
+[18:23:22] SC V3 ALL DONE (ft8 -> ft8it)
+[18:23:22] R6 ALL DONE

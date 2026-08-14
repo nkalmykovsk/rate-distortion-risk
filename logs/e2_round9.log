@@ -1,0 +1,12 @@
+           codec   n  auroc_e0  auroc_S
+  codlite_0_0039 867   0.99941  0.76606
+  codlite_0_0156 867   0.99971  0.86205
+  codlite_0_0312 867   0.99968  0.90299
+  codlite_0_1250 867   0.99692  0.92589
+stablecodec_ft32 867   0.99997  0.90452
+stablecodec_ft16 867   0.99934  0.90819
+ stablecodec_ft8 867   0.99926  0.91366
+ stablecodec_ft4 867   0.99898  0.91376
+       msillm_q1 867   0.99915  0.89820
+     mbt2018m_q1 867   0.99804  0.80644
+min e0 AUROC: 0.99692

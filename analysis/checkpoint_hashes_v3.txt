@@ -1,0 +1,104 @@
+# checkpoint provenance v3 (round-4)
+## StableCodec (github.com/LuGuo-CV/StableCodec or as-cloned; commit below)
+commit b19401c3f5fc77bacf53c4ea07c08e4d3fc303b8
+48f48665806bf8924c5aed537e99e74a8b90581dc0af19af8ce9ca1f95083b7e  /app/fc-pilot/repos/StableCodec/ckpts/stablecodec_ft4.pkl
+b8cdba98cdbe0630dabd192421a730e733f376039d9ea8a22afa626ccff69267  /app/fc-pilot/repos/StableCodec/ckpts/elic_official.pth
+## SD-Turbo (stabilityai/sd-turbo)
+438da6db739c8651ec4152341b8133d6896db452ea27afdb6b9b0344f0c40532  /app/fc-pilot/repos/sd-turbo/unet/diffusion_pytorch_model.safetensors
+2aa1f43011b553a4cba7f37456465cdbd48aab7b54b9348b890e8058ea7683ec  /app/fc-pilot/repos/sd-turbo/vae/diffusion_pytorch_model.safetensors
+## CoD-Lite
+1a5a25902ac3eafe7f52f271ad6dbbdaa727846731bdeb00001e7266cc86f596  /app/fc-pilot/ckpts/CoD_Lite_bpp_0_0039.pt
+c2d3ec784cf36247acf86914119b970347c46732b723ddc072a8e52260304775  /app/fc-pilot/ckpts/CoD_Lite_bpp_0_0078.pt
+f6ff74ee293efe22f142837b7a5919023cf67c23b0310c48b6d085396a018ef6  /app/fc-pilot/ckpts/CoD_Lite_bpp_0_0156.pt
+af74235d4ec4485c425bb6de93354d0a3abfc6f060cac350c2a7ea3dbd65e0ca  /app/fc-pilot/ckpts/CoD_Lite_bpp_0_0312.pt
+3db507c942d2b5230a75d1447b796387085a79454aa0c89d5989500d974fc133  /app/fc-pilot/ckpts/CoD_Lite_bpp_0_1250.pt
+bf23fc1b1a7350d16d5cd61aa77b2a1054644ade230e83a9490af85b00af7bf3  /app/fc-pilot/ckpts/CoD_Lite_bpp_0_5000.pt
+071c19eca6883b90c2ed2ffe5512c9a885c866bc2e723b55609ddb7768e46308  /app/fc-pilot/ckpts/CoD_Lite_pretrain.pt
+## venv_sc freeze (StableCodec env)
+accelerate==1.9.0
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.3
+aiosignal==1.4.0
+antlr4-python3-runtime==4.9.3
+anyio==4.14.2
+async-timeout==5.0.1
+attrs==26.1.0
+certifi==2026.7.22
+charset-normalizer==3.4.9
+click==8.4.2
+compressai==1.2.6
+contourpy==1.3.2
+cuda-bindings==13.3.1
+cuda-pathfinder==1.6.0
+cuda-toolkit==13.0.3.0
+cycler==0.12.1
+diffusers==0.25.1
+einops==0.8.2
+exceptiongroup==1.3.1
+filelock==3.32.2
+fonttools==4.63.0
+frozenlist==1.8.0
+fsspec==2026.7.0
+h11==0.16.0
+hf-xet==1.6.0
+httpcore==1.0.9
+httpx==0.28.1
+huggingface-hub==0.25.0
+idna==3.18
+importlib_metadata==9.0.0
+Jinja2==3.1.6
+kiwisolver==1.5.0
+MarkupSafe==3.0.3
+matplotlib==3.7.5
+mpmath==1.3.0
+multidict==6.7.1
+networkx==3.4.2
+numpy==1.26.4
+nvidia-cublas-cu12==12.1.3.1
+nvidia-cuda-cupti-cu12==12.1.105
+nvidia-cuda-nvrtc-cu12==12.1.105
+nvidia-cuda-runtime-cu12==12.1.105
+nvidia-cudnn-cu12==9.1.0.70
+nvidia-cufft-cu12==11.0.2.54
+nvidia-curand-cu12==10.3.2.106
+nvidia-cusolver-cu12==11.4.5.107
+nvidia-cusparse-cu12==12.1.0.106
+nvidia-nccl-cu12==2.20.5
+nvidia-nvjitlink-cu12==12.9.86
+nvidia-nvtx-cu12==12.1.105
+omegaconf==2.3.1
+opencv-python-headless==4.11.0.86
+packaging==26.3
+pandas==2.0.3
+peft==0.20.0
+pillow==12.3.0
+propcache==0.5.2
+psutil==7.2.2
+pybind11==3.1.0
+pyparsing==3.3.2
+python-dateutil==2.9.0.post0
+pytorch-msssim==1.0.0
+pytz==2026.3.post1
+PyYAML==6.0.3
+regex==2026.7.19
+requests==2.34.2
+safetensors==0.8.0
+scipy==1.11.4
+six==1.17.0
+sympy==1.14.0
+timm==1.0.28
+tokenizers==0.20.3
+torch==2.4.1
+torch-geometric==2.8.0.post1
+torchvision==0.19.1
+tqdm==4.70.0
+transformers==4.46.3
+triton==3.0.0
+typing_extensions==4.16.0
+tzdata==2026.3
+urllib3==2.7.0
+xxhash==3.8.1
+yarl==1.24.5
+zipp==4.1.0
+## system python (measures/bench env)
+python 3.10.12 torch 2.6.0+cu124 transformers 4.40.2
