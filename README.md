@@ -112,9 +112,23 @@ replacement. Full per-image tables: `analysis/task_orbit_*.csv`.
    16×16 direct-error map (132 B/image) localizes DINOv2-defined delivered
    errors in the tested setting at AUROC 0.986.
 
+## Demo notebooks
+
+Short, self-contained walkthroughs in [`demo/`](demo/). They run from the
+CSV/NPZ tables shipped in this repository; no GPU, checkpoints or datasets
+needed.
+
+| notebook | what it shows |
+|---|---|
+| [`01_certify_your_codec`](demo/01_certify_your_codec.ipynb) | the conformal certificate in ~20 lines, and the template for certifying your own codec |
+| [`02_false_certainty_in_pictures`](demo/02_false_certainty_in_pictures.ipynb) | gallery strips plus the heavy-tail CCDF, recomputed from the per-image tables |
+| [`03_error_map_132_bytes`](demo/03_error_map_132_bytes.ipynb) | the 4-bit direct-error map: maps rendered, serialized to exactly 132 bytes, AUROC before/after |
+| [`04_ladder_alpha_budget`](demo/04_ladder_alpha_budget.ipynb) | why naive per-tier calibration violates alpha ~2x on both codec families, and the alpha/M fix |
+
 ## Repository layout
 
 ```
+demo/       executed walkthrough notebooks (start here)
 harness/    all experiment code (see README_REPRO.md for the pipeline order)
 analysis/   per-experiment CSVs (benches, ablations, quantization, hashes)
 runs/       per-codec measures/manifest/postdec tables (867 images each)
