@@ -1,8 +1,7 @@
-# Rate–Distortion–Risk: False Certainty in Deterministic Generative Image Codecs
+# False Certainty in Generative Image Compression: Rate-Distortion-Risk and Certified Deployment
 
 Code, measurements, and reproducibility package for the paper
-**"Rate–Distortion–Risk: Certified Deployment of Deterministic Generative Image
-Codecs"** (N. I. Kalmykov, A.-H. Phan).
+**"False Certainty in Generative Image Compression: Rate-Distortion-Risk and Certified Deployment"** (N. I. Kalmykov, A.-H. Phan).
 
 Deterministic generative image codecs (one-step diffusion, GAN) decode a
 single, confident reconstruction. This confidence is unwarranted:
@@ -22,37 +21,39 @@ reconstruction is a fully confident, deterministic output of the same codec at
 the same rate; the differences between them are content the codec invented.
 
 ### A different scene per re-encode (CoD-Lite, 0.0039 bpp)
-![scene invention](gallery/01_scene_invention_codlite0039.jpg)
+![scene invention](data/gallery/01_scene_invention_codlite0039.jpg)
 The child and the room are re-invented differently in every orbit member
 (orbit spread S = 0.60: the highest in the corpus).
 
 ### A different person (CoD-Lite, 0.0039 bpp)
-![identity change](gallery/02_identity_change_codlite0039.jpg)
+![identity change](data/gallery/02_identity_change_codlite0039.jpg)
 The young man becomes an elderly person; the resampled input decodes to yet
 another identity. Any downstream consumer of such reconstructions inherits this
 instability silently.
 
 ### Text becomes confident pseudo-glyphs (CoD-Lite, 0.0039 bpp)
-![text pseudo-glyphs](gallery/03_text_pseudoglyphs_codlite0039.jpg)
-"adidas" is replaced by a *different* set of invented glyphs in each member:
+![text pseudo-glyphs](data/gallery/03_text_pseudoglyphs_codlite0039.jpg)
+"adidas" is replaced by a *different* set of invented glyphs in each member
+(zoom in: the letter shapes, and even the glyph count, vary member to member):
 OCR character error rate is 1.0, i.e., every reading is wrong, and every
 reading is different (paper, E1).
 
 ### A crowd that dissolves differently every time (CoD-Lite, 0.0039 bpp)
-![crowd](gallery/04_crowd_dissolves_codlite0039.jpg)
+![crowd](data/gallery/04_crowd_dissolves_codlite0039.jpg)
 Hundreds of people and umbrellas become different abstract textures per
 member. Note that the shipped reconstruction *looks* plausible (the
 sender-side error `e0` = 0.25 is low, vs the 0.40 tier median). This is the "fragile-but-looks-fine" subpopulation the
 orbit diagnostic exposes.
 
 ### Object identity morphs (CoD-Lite, 0.0039 bpp)
-![object morph](gallery/05_object_morph_codlite0039.jpg)
+![object morph](data/gallery/05_object_morph_codlite0039.jpg)
 The skateboard-and-shoe becomes a different sculpture-like object per member.
 
 ### The same phenomenon in an independent one-step diffusion codec (StableCodec, 0.029 bpp)
-![stablecodec people](gallery/06_people_reinvented_stablecodec.jpg)
+![stablecodec people](data/gallery/06_people_reinvented_stablecodec.jpg)
 The two people on the boat are re-drawn (pose and limbs differ per orbit
-member) while every reconstruction stays perfectly plausible. Two architecturally unrelated
+member; the subject is small in the frame, so zoom in) while every
+reconstruction stays perfectly plausible. Two architecturally unrelated
 diffusion codecs show the same heavy-tailed instability (paper, E1: 38.2 % vs
 43.8 % of images above the MSE codec's 95th percentile at the adjacent rate), and
 the certification protocol replicates on a full four-rate StableCodec ladder
@@ -62,7 +63,7 @@ fallback-inclusive total 0.007/0.031/0.061, above α in 1/40 splits per
 level).
 
 ### And in a GAN codec (MS-ILLM, 0.053 bpp)
-![gan dish](gallery/07_dish_reinvented_msillm.jpg)
+![gan dish](data/gallery/07_dish_reinvented_msillm.jpg)
 The dish contents are re-invented per member: the phenomenon is generative,
 not diffusion-specific.
 
@@ -72,7 +73,7 @@ on all 867 images at every rate, and identical decoded pixels at all primary
 rates (at the lowest auxiliary ladder rate, 0.0078 bpp, one image of 867 decodes
 with an exactly-±1-of-255 difference on 7,401 pixels while its bitstream is
 bit-identical, GPU nondeterminism in the decoder; artifact:
-`analysis/pixel_delta_ft32_0462.npz`). The instability
+`data/analysis/pixel_delta_ft32_0462.npz`). The instability
 lives in the input neighborhood, not in the sampler.
 
 ### Task-grounded check: do detected objects flip across the orbit?
@@ -95,7 +96,7 @@ codec.
 Caveats we keep visible: part of the "any change" floor (~51 % even for MSE)
 is detector jitter on borderline objects; JPEG's 0.122 reflects noise moving
 its visible block artifacts, a different failure mode from confident content
-replacement. Full per-image tables: `analysis/task_orbit_*.csv`.
+replacement. Full per-image tables: `data/analysis/task_orbit_*.csv`.
 
 ## What the paper does about it
 
@@ -103,14 +104,42 @@ replacement. Full per-image tables: `analysis/task_orbit_*.csv`.
    orbit (finite-sample quantile bound).
 2. **Certifies deployment**: conformal risk control over a rate ladder
    (ship / escalate / MSE-fallback) bounds the marginal semantic harm of
-   shipped generative content at any target α under exchangeability, naive
-   per-tier calibration violates α by up to 2.3×, an α/M budget restores
-   exactness, on both the CoD-Lite and the StableCodec four-rate ladders.
+   shipped generative content at any target α under exchangeability; naive
+   per-tier calibration violates α by up to 2.3×, and an α/M budget restores
+   exactness on both the CoD-Lite and the StableCodec four-rate ladders.
    The certified policy delivers 0.017 bpp at α = 0.05: 9.7× fewer bits than
    the MSE codec at half the delivered risk.
 3. **Ships the receiver's missing uncertainty signal**: the sender's 4-bit
    16×16 direct-error map (132 B/image) localizes DINOv2-defined delivered
    errors in the tested setting at AUROC 0.986.
+4. **Validates the loss against humans**: a pre-registered three-rater panel
+   judged all 400 delivered pairs at 0.0156 bpp. The panel finds 64.2% of
+   delivered reconstructions content-altered, 3.7× the metric threshold's
+   17.2%; the certificate transfers to the human loss verbatim (ships 7.2%
+   at α = 0.05, risk 0.042), while e0's within-metric AUROC of 0.996
+   collapses to 0.52 against human judgment. Protocol, frozen analysis,
+   pseudonymized labels and the judge benchmark: [`study/`](study/).
+
+### Can any automatic judge replace the human panel?
+
+We benchmarked 21 judges against the panel consensus (post-lock exploratory;
+full table, scripts and raw model outputs in [`study/`](study/)):
+
+| judge | AUROC | kappa vs panel |
+|---|---|---|
+| GPT-5.6 Sol, high reasoning (closed API) | 0.71 | 0.42 |
+| Gemma 4 31B (best open VLM) | 0.70 | 0.31 |
+| DreamSim (human-similarity metric) | 0.66 | - |
+| Qwen3-VL-8B | 0.64 | 0.24 |
+| e0 / DINOv2 (the paper's score and metric) | 0.52 / 0.51 | - |
+| first author (reliability labels) | - | 0.32 |
+| panel raters, each vs consensus | - | 0.51-0.69 |
+
+The best judge matches the author's agreement with the consensus and still
+misses a fifth of panel-flagged alterations; none reaches a panel member.
+Capability tier dominates: reasoning effort moves kappa by at most 0.04 in
+paired runs, and quantization of the judge changes its verdict on 8.5% of
+pairs without moving agreement.
 
 ## Demo notebooks
 
@@ -130,14 +159,18 @@ needed.
 ```
 demo/       executed walkthrough notebooks (start here)
 harness/    all experiment code (see README_REPRO.md for the pipeline order)
-analysis/   per-experiment CSVs (benches, ablations, quantization, hashes)
-runs/       per-codec measures/manifest/postdec tables (867 images each)
-gallery/    the strips above + candidates.csv (S_max/e0 per pick)
-logs/       successful end-to-end run logs
+study/      the pre-registered human panel: protocol, frozen analysis, labels
+data/       every measurement, described file by file in data/README.md
+  analysis/   derived tables, one group per experiment
+  runs/       per-codec measures/manifest/postdec tables (867 images each)
+  gallery/    the strips above + candidates.csv (S_max and e0 per pick)
+  legacy/     superseded tables, kept so older numbers stay checkable
+  logs/       successful end-to-end run logs
 ```
 
 Environment, checkpoint sha256 hashes, and the exact reproduction order are in
-`README_REPRO.md` and `analysis/checkpoint_hashes_v4.txt`.
+`README_REPRO.md` and `data/analysis/checkpoint_hashes_v4.txt`. What changed and
+when: `CHANGELOG.md`.
 
 ## Citation
 
