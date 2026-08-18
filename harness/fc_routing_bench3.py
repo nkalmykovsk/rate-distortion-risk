@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bench v3: consistent post-decoder loss, valid LTT, per-split fixed
-baselines, cross-pipeline transfer (round-2 reviewer fixes).
+baselines, cross-pipeline transfer (round-2 internal-review fixes).
 
 Delivered object = P(C(x)); shipped bitstream is that of x (consistent with
 Algorithm 1). Primary received condition P = post-decoder JPEG-90 (rp_pj90).

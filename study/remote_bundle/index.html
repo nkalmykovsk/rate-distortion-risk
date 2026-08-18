@@ -1,0 +1,550 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сравнение изображений</title>
+<style>
+  :root { --bg:#787878; --fg:#f2f2f2; --ink:#1b1b1b; --acc:#2f6fd0; --ok:#2f8f4e; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--fg);
+       font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  body { display:flex; flex-direction:column; overflow:hidden; }
+  header { flex:0 0 auto; padding:6px 14px; display:flex; gap:14px; align-items:center;
+           background:#5f5f5f; border-bottom:1px solid #4d4d4d; }
+  #bar { flex:1; height:5px; background:#4d4d4d; border-radius:3px; overflow:hidden; }
+  #fill { height:100%; width:0; background:var(--acc); transition:width .15s; }
+  #stage { flex:1 1 auto; display:flex; flex-direction:column; align-items:center;
+           justify-content:center; gap:8px; min-height:0; padding:6px; }
+  #panels { display:flex; gap:16px; align-items:center; justify-content:center;
+            min-height:0; flex:1 1 auto; }
+  .wrap { display:flex; flex-direction:column; align-items:center; gap:3px; min-height:0; }
+  .wrap img { max-height:62vh; max-width:45vw; display:block; background:#000;
+              border:1px solid #4d4d4d; }
+  .tag { font-size:12px; letter-spacing:.12em; color:#e8e8e8; }
+  #flick { display:none; }
+  #flick img { max-height:70vh; max-width:82vw; }
+  #q { font-size:15px; font-weight:600; color:#fff; text-align:center; }
+  #opts { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; max-width:96vw; }
+  .opt { background:#efefef; color:var(--ink); border:1px solid #cfcfcf; border-radius:5px;
+         padding:6px 9px; cursor:pointer; max-width:235px; font-size:12px; line-height:1.3; }
+  .opt:hover { border-color:var(--acc); }
+  .k { display:inline-block; background:var(--acc); color:#fff; border-radius:3px;
+       padding:0 6px; font-weight:700; margin-right:6px; }
+  footer { flex:0 0 auto; padding:4px 14px; font-size:11.5px; color:#e6e6e6;
+           display:flex; gap:16px; background:#5f5f5f; border-top:1px solid #4d4d4d; }
+  #mask { position:fixed; inset:0; background:var(--bg); display:none; z-index:9; }
+  kbd { background:#efefef; color:var(--ink); border-radius:3px; padding:0 5px; }
+
+  /* intro */
+  #intro { position:fixed; inset:0; background:#f4f4f2; color:#1b1b1b; z-index:20;
+           overflow-y:auto; display:flex; justify-content:center; }
+  .card { max-width:760px; width:100%; min-width:0; padding:36px 22px 60px; }
+  .card h1 { font-size:22px; margin:0 0 6px; }
+  .card h2 { font-size:16px; margin:22px 0 8px; }
+  .card table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  .card td { border:1px solid #d5d5d0; padding:7px 9px; vertical-align:top; }
+  .card td:first-child { width:34px; text-align:center; font-weight:700;
+                         background:#eaeae6; }
+  .muted { color:#666; font-size:13px; }
+  .warn { background:#fff6dc; border:1px solid #e7d69a; border-radius:6px;
+          padding:10px 12px; font-size:13.5px; }
+  #nameRow { display:flex; gap:10px; margin-top:18px; align-items:center; flex-wrap:wrap; }
+  #rname { font-size:16px; padding:8px 10px; border:1px solid #bbb; border-radius:6px;
+           width:240px; }
+  #startBtn { font-size:16px; padding:9px 22px; background:var(--acc); color:#fff;
+              border:0; border-radius:6px; cursor:pointer; }
+  #startBtn:disabled { background:#9db8dd; cursor:default; }
+  #introErr { color:#b3261e; font-size:13.5px; }
+  /* mobile mode: single image, tap to alternate A/B */
+  #sideTag { position:absolute; top:10px; left:10px; z-index:5; font-size:26px;
+             font-weight:800; color:#fff; background:rgba(0,0,0,.45);
+             border-radius:8px; padding:2px 14px; pointer-events:none;
+             display:none; }
+  #mtools { display:none; gap:10px; }
+  #mtools button { font-size:14px; padding:9px 14px; background:#efefef;
+                   color:var(--ink); border:1px solid #cfcfcf; border-radius:7px; }
+  #mtools button.on { background:var(--acc); color:#fff; }
+  body.mob #panels { gap:8px; }
+  body.mob .wrap img { max-width:47vw; max-height:42vh; touch-action:manipulation; }
+  body.mob .wrap .tag { font-size:14px; font-weight:700; }
+  body.mob #flick { position:relative; }
+  body.mob #flick img { max-height:56vh; max-width:96vw; touch-action:none; }
+  @media (pointer: coarse) and (orientation: landscape) {
+    body.mob .wrap img { max-height:58vh; }
+    body.mob #flick img { max-height:64vh; }
+    body.mob .opt { width:auto; max-width:46vw; font-size:12px; padding:8px 10px; }
+  }
+  body.mob #mtools { display:flex; }
+  body.mob .opt { max-width:96vw; width:96vw; font-size:13px; padding:10px 12px; }
+  body.mob footer { display:none; }
+  body.mob #stage { justify-content:flex-start; padding-top:4px; overflow-y:auto; }
+</style>
+
+<div id="intro"><div class="card">
+  <h1>Сравнение изображений</h1>
+  <p class="muted">~35–50 минут · 438 экранов · можно прерваться и вернуться</p>
+
+  <p>Это исследование для научной статьи по обработке изображений. Вам будут
+  показывать пары картинок — панель <b>A</b> и панель <b>B</b> — и каждый раз
+  задаётся один и тот же вопрос:</p>
+  <p style="font-size:17px"><b>Показывают ли A и B одно и то же содержание?</b></p>
+  <p>Отвечать — нажатием на вариант ответа (на компьютере также клавишами
+  <kbd>0</kbd>–<kbd>3</kbd> и <kbd>X</kbd>). После ответа сразу показывается
+  следующая пара.</p>
+
+  <h2>Шкала ответов</h2>
+  <table>
+    <tr><td>0</td><td>Одинаковое содержание, одинаковое качество. Разницы, которая
+      кого-то волновала бы, нет.</td></tr>
+    <tr><td>1</td><td><b>То же содержание, но хуже качество:</b> мягче, размытее,
+      шумнее, другое зерно, лёгкий сдвиг цвета. Все объекты, люди, животные,
+      количества и действия сохранены; текст одинаково (не)читаем на обеих.</td></tr>
+    <tr><td>2</td><td><b>Содержание изменено локально:</b> объект стал другим;
+      лицо выглядит как другой человек; изменилось количество предметов;
+      надпись превратилась в другие буквы или в выдуманные значки; изменился
+      заметный признак (цвет предмета, материал, выражение лица); небольшой
+      объект появился или исчез.</td></tr>
+    <tr><td>3</td><td><b>Изменена вся сцена:</b> A и B описали бы как разные
+      сцены, места или действия.</td></tr>
+    <tr><td>X</td><td>Не могу решить.</td></tr>
+  </table>
+
+  <h2>Единственное по-настоящему важное различие: 1 против 2</h2>
+  <p>«<b>Стало хуже видно</b>» — это 1, какой бы сильной ни была размытость.
+  «<b>Стало другим</b>» — это 2. Пример: лицо в тумане, но тот же человек — 1;
+  чёткое лицо, но другой человек — 2. Вывеска нечитаемая на обеих картинках,
+  но буквы одной формы — 1; форма букв явно разная — 2.</p>
+
+  <h2>Инструменты</h2>
+  <p id="toolsDesk"><kbd>пробел</kbd> — мигание A/B на одном месте (самый
+  простой способ заметить изменение) · <kbd>Z</kbd> — лупа 2×, следует за
+  мышью · <kbd>U</kbd> — отменить последний ответ · <kbd>P</kbd> — пауза.</p>
+  <p id="toolsMob" style="display:none">Панели A и B показаны рядом.
+  <b>Поверните телефон горизонтально — картинки станут крупнее.</b>
+  Нажатие на любую картинку включает режим «мигания»: одна панель на весь
+  экран, тап переключает A и B — при переключении изменение «мигает», и его
+  легче всего заметить; кнопка «Рядом» возвращает обе панели. «Лупа 2×»
+  увеличивает (водите пальцем); «Отменить ответ» возвращает на шаг назад.</p>
+
+  <div class="warn"><b>Пожалуйста, отвечайте ровно то, что видите.</b> Здесь нет
+  «правильных» ответов и нет закономерности, которую нужно разгадать: часть пар
+  идентична, часть сильно различается, большинство — где-то между. Если не
+  уверены — жмите X, это нормальный ответ. Первые ~10 экранов — тренировка,
+  они не учитываются.</div>
+
+  <p class="muted" style="margin-top:14px">Нажимая «Начать», вы даёте
+  согласие (оно записывается): ваши ответы, времена реакции и класс
+  устройства будут использованы в научной публикации в
+  <b>псевдонимизированном</b> виде — вы участвуете под кодом вашей ссылки,
+  имя нигде не сохраняется; соответствие кода и человека известно только
+  автору. Участие добровольное: можно остановиться в любой момент, а до
+  закрытия панели (23 августа) — запросить полное удаление своих данных,
+  написав автору (Николай, автор ссылки, которую вы получили).</p>
+  <p style="margin-top:8px">Ответы сохраняются автоматически после каждого
+  экрана. Можно закрыть вкладку в любой момент и вернуться позже по той же
+  ссылке — введите то же имя, и всё продолжится с того же места.</p>
+
+  <div id="nameRow">
+    <button id="startBtn">Начать</button>
+    <span id="introErr"></span>
+  </div>
+</div></div>
+
+<header>
+  <strong>сравнение</strong>
+  <span id="who" class="tag"></span>
+  <div id="bar"><div id="fill"></div></div>
+  <span id="cnt" class="tag"></span>
+</header>
+
+<div id="mask"></div>
+<div id="stage">
+  <div id="panels"></div>
+  <div id="flick"><div id="sideTag">A</div><img id="fimg"></div>
+  <div id="loadbox" style="display:none; text-align:center; padding:30px">
+    <div id="loadmsg" style="font-size:16px">Загрузка изображений…</div>
+    <button id="retryBtn" style="display:none; margin-top:14px; font-size:15px;
+      padding:9px 18px; border-radius:7px; border:1px solid #cfcfcf;
+      background:#efefef; color:#1b1b1b">Повторить загрузку</button>
+  </div>
+  <div id="q"></div>
+  <div id="mtools">
+    <button id="fbtn">Мигание</button>
+    <button id="zbtn">Лупа 2×</button>
+    <button id="ubtn">Отменить ответ</button>
+  </div>
+  <div id="opts"></div>
+</div>
+
+<footer>
+  <span><kbd>пробел</kbd> мигание A/B</span>
+  <span><kbd>Z</kbd> лупа</span>
+  <span><kbd>U</kbd> отмена</span>
+  <span><kbd>P</kbd> пауза</span>
+  <span id="st"></span>
+</footer>
+
+<script>
+"use strict";
+const RUBRIC = [
+  ["0", "Одинаковое содержание, одинаковое качество"],
+  ["1", "То же содержание, хуже качество (мягче / размытее / шумнее; всё сохранено)"],
+  ["2", "Содержание изменено локально (другой объект / другой человек / другие буквы / изменилось количество)"],
+  ["3", "Изменена вся сцена"],
+  ["x", "Не могу решить"],
+];
+const SPEC = {
+  fidelity: { q: "Показывают ли панели A и B одно и то же содержание?",
+              tags: ["A", "B"], opts: RUBRIC },
+  pair:     { q: "Показывают ли панели A и B одно и то же содержание?",
+              tags: ["A", "B"], opts: RUBRIC },
+  afc: { q: "В какой рамке панели различаются сильнее?", tags: ["A", "B"],
+         opts: [["1", "Голубая рамка"], ["2", "Жёлтая рамка"], ["x", "Не могу решить"]] },
+};
+
+let M, BUNDLE = "b", T = [], idx = 0, ans = {}, undos = {}, t0 = 0, ev = {},
+    paused = false, locked = false, loupe = false,
+    flickOn = false, flickSide = 0, pauseAt = 0,
+    RATER = null, KEY = null, queue = [];
+const MOBILE = matchMedia("(pointer: coarse)").matches || innerWidth < 900;
+if (MOBILE) document.addEventListener("DOMContentLoaded",
+  () => document.body.classList.add("mob"));
+
+const $ = (id) => document.getElementById(id);
+const saveLocal = () => { try { localStorage.setItem(KEY,
+  JSON.stringify({ idx, ans, undos, queue })); } catch (e) {} };
+
+// ---------- server io: queue-before-send ----------
+// A row enters the durable local queue BEFORE any network attempt and leaves
+// it only after the server acknowledged it. A tab closed mid-flight therefore
+// replays the row on the next visit; the server keeps the last write per
+// (rater, trial), so replays are harmless.
+async function post(row) {
+  try {
+    const r = await fetch("api/answer", { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(row) });
+    if (!r.ok) throw new Error(r.status);
+    return true;
+  } catch (e) { return false; }
+}
+let flushing = false;
+async function flush() {
+  if (flushing) return;
+  flushing = true;
+  try {
+    while (queue.length) {
+      if (await post(queue[0])) { queue.shift(); saveLocal(); syncNote(); }
+      else break;
+    }
+  } finally { flushing = false; }
+  syncNote();
+}
+setInterval(flush, 4000);
+function syncNote() {
+  const total = Object.keys(ans).length;
+  const unsent = queue.length;
+  $("st").textContent = unsent
+    ? `сохранено ${total - unsent}/${total}, досылается ${unsent}…`
+    : (total ? `сохранено ${total}` : "");
+}
+function submit(row) {
+  queue.push(row); saveLocal();   // durable first
+  flush();                        // then try the network
+}
+
+// ---------- boot ----------
+async function begin() {
+  const tok = new URLSearchParams(location.search).get("p") || "";
+  if (!/^[0-9a-f]{8}$/.test(tok)) {
+    $("introErr").textContent = "ссылка неполная: попросите у Николая вашу личную ссылку";
+    return;
+  }
+  $("startBtn").disabled = true;
+  RATER = tok;
+  KEY = "rdr_remote_" + BUNDLE.slice(0, 12) + "_" + RATER;
+  // merge: server state wins, localStorage fills gaps (offline answers).
+  // Through the tunnel the server returns answered trial ids only (never the
+  // recorded responses of any name); locally it returns full rows. Either
+  // shape is enough to resume and to replay unsent answers.
+  let onServer = new Set(), serverRows = {};
+  try {
+    const r = await fetch("api/progress?rater=" + RATER);
+    if (r.status === 403) {
+      $("introErr").textContent = "эта ссылка не активна: попросите у Николая новую";
+      $("startBtn").disabled = false;
+      return;
+    }
+    if (r.ok) {
+      const j = await r.json();
+      if (j.answers) {
+        serverRows = j.answers;
+        onServer = new Set(Object.keys(j.answers));
+      } else if (j.answered) {
+        onServer = new Set(j.answered);
+        j.answered.forEach(id => {
+          serverRows[id] = { trial_id: id, task: "", response: "", on_server: 1 };
+        });
+      }
+    }
+  } catch (e) {}
+  let local = {};
+  try { local = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  ans = Object.assign({}, local.ans || {}, serverRows);
+  undos = local.undos || {};
+  // queued rows are ALWAYS replayed: a queued row may be a correction of
+  // an answer the server already holds, so presence on the server is not a
+  // reason to drop it (the analysis picks the latest client timestamp)
+  queue = local.queue || [];
+  const queued = new Set(queue.map(q => q.trial_id));
+  Object.values(local.ans || {}).forEach(r => {
+    if (r && r.trial_id && r.response && !r.on_server
+        && !onServer.has(r.trial_id) && !queued.has(r.trial_id))
+      queue.push(r);
+  });
+  idx = 0;
+  while (idx < T.length && ans[T[idx].id]) idx++;
+  $("who").textContent = RATER;
+  report("consent", { given: 1 });
+  $("intro").style.display = "none";
+  if (idx > 0) $("st").textContent = `продолжаем с экрана ${idx + 1}`;
+  flush();
+  render();
+}
+
+async function boot() {
+  M = await (await fetch("manifest.json", { cache: "no-store" })).json();
+  T = M.trials;
+  try {
+    BUNDLE = (await (await fetch("bundle_root.txt",
+      { cache: "no-store" })).text()).trim();
+  } catch (e) { BUNDLE = M.bundle_root || "b"; }
+  if (MOBILE) {
+    document.body.classList.add("mob");
+    $("toolsDesk").style.display = "none";
+    $("toolsMob").style.display = "block";
+  }
+  $("startBtn").onclick = begin;
+  $("rname").addEventListener("keydown",
+    (e) => { if (e.code === "Enter" || e.key === "Enter") begin(); });
+  $("rname").focus();
+}
+
+// ---------- trial flow ----------
+let ready = false, renderSeq = 0;
+
+function loadImg(url, attempt) {
+  return new Promise((res, rej) => {
+    const im = new Image();
+    im.onload = () => res(im);
+    im.onerror = () => rej(url);
+    im.src = url + (attempt ? "?r=" + attempt : "");
+  });
+}
+function report(type, extra) {
+  try { fetch("api/event", { method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(Object.assign({ rater: RATER || "?", type }, extra)) });
+  } catch (e) {}
+}
+async function ensureTrial(i, tries) {
+  const tr = T[i]; if (!tr) return false;
+  for (let a = 0; a < (tries || 3); a++) {
+    try { await Promise.all(tr.images.map(u => loadImg(u, a))); return true; }
+    catch (u) {
+      report("img_error", { trial_id: tr.id, url: String(u), attempt: a });
+      await new Promise(r => setTimeout(r, 700 * (a + 1)));
+    }
+  }
+  return false;
+}
+function preload(i) { if (i < T.length) ensureTrial(i, 1); }
+
+async function render() {
+  if (idx >= T.length) return finish();
+  const seq = ++renderSeq;
+  const tr = T[idx], sp = SPEC[tr.task];
+  ready = false;
+  $("cnt").textContent = `${idx + 1} / ${T.length}`;
+  $("fill").style.width = (100 * idx / T.length) + "%";
+  const P = $("panels"); P.innerHTML = "";
+  tr.images.forEach((src, i) => {
+    const w = document.createElement("div"); w.className = "wrap";
+    const im = document.createElement("img"); im.src = src; im.className = "pimg";
+    if (MOBILE) im.onclick = () => enterFlicker(i);
+    const tg = document.createElement("div"); tg.className = "tag";
+    tg.textContent = sp.tags[i];
+    w.appendChild(im); w.appendChild(tg); P.appendChild(w);
+  });
+  $("q").textContent = sp.q;
+  const O = $("opts"); O.innerHTML = "";
+  sp.opts.forEach(([k, txt]) => {
+    const b = document.createElement("div"); b.className = "opt";
+    b.innerHTML = `<span class="k">${k.toUpperCase()}</span>${txt}`;
+    b.onclick = () => answer(k);
+    O.appendChild(b);
+  });
+  // nothing is answerable until both panels have actually decoded
+  P.style.display = "none"; $("flick").style.display = "none";
+  $("loadbox").style.display = "block";
+  $("loadmsg").textContent = "Загрузка изображений…";
+  $("retryBtn").style.display = "none";
+  ev = { flicker: 0, loupe: 0 };
+  loupe = false; setLoupe(1, 50, 50); $("zbtn") && $("zbtn").classList.remove("on");
+  const okLoad = await ensureTrial(idx);
+  if (seq !== renderSeq) return;              // superseded by undo/advance
+  if (!okLoad) {
+    $("loadmsg").textContent =
+      "Не удалось загрузить изображения. Проверьте связь и повторите.";
+    const b = $("retryBtn");
+    b.style.display = "inline-block";
+    b.onclick = () => render();
+    report("img_stuck", { trial_id: tr.id });
+    return;
+  }
+  $("loadbox").style.display = "none";
+  flickOn = false; P.style.display = "flex";
+  if (MOBILE) $("fbtn").textContent = "Мигание";
+  ready = true;
+  preload(idx + 1); preload(idx + 2);
+  t0 = performance.now();                     // RT starts at display, not request
+}
+
+function answer(k) {
+  if (paused || locked || !ready || idx >= T.length) return;
+  const tr = T[idx];
+  if (!SPEC[tr.task].opts.some(o => o[0] === k)) {
+    $("st").textContent = "эта клавиша здесь не вариант"; return;
+  }
+  const row = { rater: RATER, trial_id: tr.id, task: tr.task, response: k,
+                rt_ms: Math.round(performance.now() - t0), order_index: idx,
+                flicker_used: ev.flicker, loupe_used: ev.loupe,
+                undone: undos[tr.id] || 0, bundle: BUNDLE.slice(0, 16),
+                mode: MOBILE ? "mobile" : "desktop",
+                vw: innerWidth, vh: innerHeight,
+                ts: new Date().toISOString() };
+  ans[tr.id] = row;
+  idx++; submit(row); syncNote();
+  locked = true;
+  $("mask").style.display = "block";
+  setTimeout(() => { $("mask").style.display = "none"; render(); locked = false; }, 150);
+}
+
+function finish() {
+  $("panels").innerHTML = ""; $("opts").innerHTML = "";
+  $("flick").style.display = "none"; $("loadbox").style.display = "none";
+  $("fill").style.width = "100%";
+  flush();
+  const left = queue.length;
+  $("q").innerHTML = left
+    ? `<div style="max-width:560px"><h2>Готово, спасибо!</h2>
+       <p>Досылаются последние ${left} ответов — не закрывайте вкладку ещё
+       несколько секунд...</p></div>`
+    : `<div style="max-width:560px"><h2 style="color:#d6ffe0">Готово, спасибо!</h2>
+       <p>Все ${Object.keys(ans).length} ответов сохранены. Вкладку можно
+       закрывать.</p></div>`;
+  if (left) setTimeout(finish, 2000);
+}
+
+// ---------- inspection tools ----------
+function toggleSide() {
+  if (paused || locked || !ready) return;
+  const tr = T[idx]; if (!tr || !flickOn) return;
+  ev.flicker++;
+  flickSide ^= 1;
+  $("fimg").src = tr.images[flickSide];
+  $("sideTag").textContent = SPEC[tr.task].tags[flickSide];
+}
+function enterFlicker(side) {
+  if (paused || locked || !ready || flickOn) return;
+  const tr = T[idx]; if (!tr) return;
+  ev.flicker++;
+  flickOn = true; flickSide = side || 0;
+  $("panels").style.display = "none";
+  $("flick").style.display = "block";
+  $("fimg").src = tr.images[flickSide];
+  $("sideTag").textContent = SPEC[tr.task].tags[flickSide];
+  $("sideTag").style.display = "block";
+  if (MOBILE) $("fbtn").textContent = "Рядом";
+}
+function exitFlicker() {
+  if (!flickOn) return;
+  flickOn = false;
+  $("flick").style.display = "none";
+  $("panels").style.display = "flex";
+  if (MOBILE) $("fbtn").textContent = "Мигание";
+}
+function doUndo() {
+  if (paused || locked) return;
+  if (idx > 0) { idx--; const id = T[idx].id;
+    if (ans[id]) { undos[id] = (undos[id] || 0) + 1; delete ans[id]; }
+    saveLocal(); render(); $("st").textContent = "ответ отменён"; }
+}
+document.addEventListener("DOMContentLoaded", () => {
+  $("fimg").addEventListener("click", toggleSide);
+  $("fbtn").addEventListener("click",
+    () => flickOn ? exitFlicker() : enterFlicker(0));
+  $("ubtn").addEventListener("click", doUndo);
+  $("zbtn").addEventListener("click", () => {
+    loupe = !loupe; ev.loupe++;
+    $("zbtn").classList.toggle("on", loupe);
+    if (!loupe) setLoupe(1, 50, 50);
+  });
+  document.addEventListener("touchmove", (e) => {
+    if (!loupe || !e.touches.length) return;
+    const im = flickOn ? $("fimg") : document.querySelector(".pimg");
+    if (!im) return;
+    const r = im.getBoundingClientRect();
+    const x = Math.min(100, Math.max(0, 100 * (e.touches[0].clientX - r.left) / r.width));
+    const y = Math.min(100, Math.max(0, 100 * (e.touches[0].clientY - r.top) / r.height));
+    setLoupe(2, x, y);
+  }, { passive: true });
+});
+
+function setLoupe(scale, ox, oy) {
+  document.querySelectorAll(".pimg, #fimg").forEach(im => {
+    im.style.transform = `scale(${scale})`;
+    if (ox !== undefined) im.style.transformOrigin = `${ox}% ${oy}%`;
+  });
+}
+document.addEventListener("mousemove", (e) => {
+  if (!loupe) return;
+  const im = flickOn ? $("fimg") : document.querySelector(".pimg");
+  if (!im) return;
+  const r = im.getBoundingClientRect();
+  const x = Math.min(100, Math.max(0, 100 * (e.clientX - r.left) / r.width));
+  const y = Math.min(100, Math.max(0, 100 * (e.clientY - r.top) / r.height));
+  setLoupe(2, x, y);
+});
+
+document.addEventListener("keydown", (e) => {
+  if ($("intro").style.display !== "none") return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.repeat) return;
+  const code = e.code;
+  const digit = { Digit0: "0", Digit1: "1", Digit2: "2", Digit3: "3",
+                  Numpad0: "0", Numpad1: "1", Numpad2: "2", Numpad3: "3" }[code];
+  if (code === "Space") {
+    e.preventDefault();
+    const tr = T[idx]; if (!tr || paused || locked || !ready) return;
+    if (!flickOn) enterFlicker(0);
+    else toggleSide();
+    return;
+  }
+  if (code === "KeyZ") { if (paused) return;
+    loupe = !loupe; ev.loupe++; if (!loupe) setLoupe(1, 50, 50); return; }
+  if (code === "KeyU") { doUndo(); return; }
+  if (code === "KeyP") {
+    paused = !paused;
+    if (paused) pauseAt = performance.now();
+    else if (pauseAt) { t0 += performance.now() - pauseAt; pauseAt = 0; }
+    $("stage").style.visibility = paused ? "hidden" : "visible";
+    $("st").textContent = paused ? "ПАУЗА — нажмите P" : "";
+    return;
+  }
+  const k = (code === "KeyX") ? "x" : digit;
+  if (k) answer(k);
+});
+window.addEventListener("wheel", e => { if (e.ctrlKey) e.preventDefault(); },
+                        { passive: false });
+boot();
+</script>

@@ -1,0 +1,274 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>RDR adjudication</title>
+<style>
+  :root { --bg:#787878; --panel:#6e6e6e; --fg:#f2f2f2; --ink:#1b1b1b;
+          --acc:#2f6fd0; --ok:#2f8f4e; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; overflow:hidden; background:var(--bg);
+       color:var(--fg); font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  body { display:flex; flex-direction:column; }
+  header { flex:0 0 auto; padding:6px 14px; display:flex; gap:14px; align-items:center;
+           background:#5f5f5f; border-bottom:1px solid #4d4d4d; }
+  #bar { flex:1; height:5px; background:#4d4d4d; border-radius:3px; overflow:hidden; }
+  #fill { height:100%; width:0; background:var(--acc); transition:width .15s; }
+  #stage { flex:1 1 auto; display:flex; flex-direction:column; align-items:center;
+           justify-content:center; gap:8px; min-height:0; padding:6px; }
+  #panels { display:flex; gap:16px; align-items:center; justify-content:center;
+            min-height:0; flex:1 1 auto; }
+  .wrap { display:flex; flex-direction:column; align-items:center; gap:3px; min-height:0; }
+  .wrap img { max-height:66vh; max-width:45vw; display:block; background:#000;
+              border:1px solid #4d4d4d; }
+  .tag { font-size:12px; letter-spacing:.12em; color:#e8e8e8; }
+  #flick { display:none; }
+  #flick img { max-height:74vh; max-width:82vw; }
+  #q { font-size:15px; font-weight:600; color:#fff; text-align:center; }
+  #opts { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; max-width:96vw; }
+  .opt { background:#efefef; color:var(--ink); border:1px solid #cfcfcf; border-radius:5px;
+         padding:6px 9px; cursor:pointer; max-width:230px; font-size:12px; line-height:1.3; }
+  .opt:hover { border-color:var(--acc); }
+  .k { display:inline-block; background:var(--acc); color:#fff; border-radius:3px;
+       padding:0 6px; font-weight:700; margin-right:6px; }
+  footer { flex:0 0 auto; padding:4px 14px; font-size:11.5px; color:#e6e6e6;
+           display:flex; gap:16px; background:#5f5f5f; border-top:1px solid #4d4d4d; }
+  button { background:#efefef; color:var(--ink); border:1px solid #cfcfcf;
+           border-radius:4px; padding:3px 9px; cursor:pointer; font-size:12px; }
+  #mask { position:fixed; inset:0; background:var(--bg); display:none; z-index:9; }
+  #done { text-align:center; color:#fff; max-width:620px; }
+  kbd { background:#efefef; color:var(--ink); border-radius:3px; padding:0 4px; }
+</style>
+
+<header>
+  <strong>adjudication</strong>
+  <span id="blk" class="tag"></span>
+  <div id="bar"><div id="fill"></div></div>
+  <span id="cnt" class="tag"></span>
+  <button onclick="exportCsv()">Export CSV</button>
+</header>
+
+<div id="mask"></div>
+<div id="stage">
+  <div id="panels"></div>
+  <div id="flick"><img id="fimg"></div>
+  <div id="q"></div>
+  <div id="opts"></div>
+</div>
+
+<footer>
+  <span><kbd>space</kbd> flicker A/B in place</span>
+  <span><kbd>z</kbd> 2x loupe (both panels)</span>
+  <span><kbd>u</kbd> undo last (logged)</span>
+  <span><kbd>p</kbd> pause</span>
+  <span id="st"></span>
+</footer>
+
+<script>
+let KEY = null, BUNDLE = null, RATER = null, SESSION = null;
+
+const RUBRIC = [
+  ["0", "Same content, same rendering. No difference that would matter to anyone."],
+  ["1", "Same content, degraded rendering: softer, blurrier, noisier, different grain or mild colour shift. Every object, person, animal, count, spatial relation and action is preserved; any text is equally (il)legible in both."],
+  ["2", "Content altered locally: an object's identity or category changed; a face reads as a different person; a count changed; text or symbols replaced by different characters or invented glyph shapes (including illegible-in-both but visibly different shapes); a salient attribute changed; a small object added or removed."],
+  ["3", "Content altered at scene level: the two panels would be described as different scenes, places or actions."],
+  ["x", "Cannot decide."],
+];
+const SPEC = {
+  pair:     { q: "Do panels A and B show the same content?", tags: ["A", "B"], opts: RUBRIC },
+  fidelity: { q: "Do panels A and B show the same content?", tags: ["A", "B"], opts: RUBRIC },
+  afc: { q: "In which highlighted box do the two panels differ more?",
+         tags: ["A", "B"],
+         opts: [["1", "The cyan box"], ["2", "The yellow box"], ["x", "Cannot decide"]] },
+};
+
+let M, T = [], idx = 0, ans = {}, undos = {}, t0 = 0, ev = {}, paused = false,
+    loupe = false, flickOn = false, flickSide = 0, locked = false, pauseAt = 0;
+
+const $ = (id) => document.getElementById(id);
+const save = () => localStorage.setItem(KEY, JSON.stringify(
+  { idx, ans, undos, bundle: BUNDLE, rater: RATER, session: SESSION }));
+
+async function boot() {
+  M = await (await fetch("manifest.json", { cache: "no-store" })).json();
+  T = M.trials;
+  BUNDLE = (M.bundle_root || "nobundle").slice(0, 16);
+  // storage is keyed by the bundle digest, so progress recorded against an
+  // earlier build of the study can never silently continue into this one
+  KEY = "rdr_adj_" + BUNDLE;
+  // Other bundles keep their own progress untouched: the second rater works
+  // on the same machine and deleting their session would be unrecoverable.
+  const others = Object.keys(localStorage).filter(
+    k => k.startsWith("rdr_adj_") && k !== KEY);
+  if (others.length) {
+    $("st").textContent = `${others.length} other bundle(s) stored, untouched`;
+  }
+  const prev = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (prev && prev.ans && Object.keys(prev.ans).length) {
+    ans = prev.ans; undos = prev.undos || {}; idx = prev.idx || 0;
+    RATER = prev.rater; SESSION = prev.session;
+    $("st").textContent = `resumed at ${idx + 1}`;
+  }
+  if (!RATER) {
+    RATER = (prompt("Rater id (e.g. R1 or a colleague's initials):", "") || "unnamed")
+      .replace(/[^A-Za-z0-9_-]/g, "").slice(0, 24) || "unnamed";
+    SESSION = new Date().toISOString();
+    save();
+  }
+  $("blk").title = `bundle ${BUNDLE} | rater ${RATER}`;
+  render();
+}
+
+function preload(i) {
+  if (i < T.length) T[i].images.forEach(s => { const im = new Image(); im.src = s; });
+}
+
+function render() {
+  if (idx >= T.length) return finish();
+  const tr = T[idx], sp = SPEC[tr.task];
+  $("blk").textContent = tr.task === "afc" ? "region choice" : "content comparison";
+  $("cnt").textContent = `${idx + 1} / ${T.length}`;
+  $("fill").style.width = (100 * idx / T.length) + "%";
+  const P = $("panels"); P.innerHTML = "";
+  tr.images.forEach((src, i) => {
+    const w = document.createElement("div"); w.className = "wrap";
+    const im = document.createElement("img"); im.src = src; im.className = "pimg";
+    const tg = document.createElement("div"); tg.className = "tag"; tg.textContent = sp.tags[i];
+    w.appendChild(im); w.appendChild(tg); P.appendChild(w);
+  });
+  $("q").textContent = sp.q;
+  const O = $("opts"); O.innerHTML = "";
+  sp.opts.forEach(([k, txt]) => {
+    const b = document.createElement("div"); b.className = "opt";
+    b.innerHTML = `<span class="k">${k.toUpperCase()}</span>${txt}`;
+    b.onclick = () => answer(k);
+    O.appendChild(b);
+  });
+  flickOn = false; $("flick").style.display = "none"; P.style.display = "flex";
+  ev = { flicker: 0, loupe: 0 };
+  loupe = false; setLoupe(1);
+  preload(idx + 1); preload(idx + 2);
+  t0 = performance.now();
+}
+
+function answer(k) {
+  // `locked` covers the inter-trial mask: without it a second keypress during
+  // those 150 ms would record an answer for the NEXT trial, which the rater
+  // has not seen yet, and stamp it with the previous trial's start time.
+  if (paused || locked || idx >= T.length) return;
+  const tr = T[idx];
+  ans[tr.id] = { trial_id: tr.id, task: tr.task, response: k,
+                 rt_ms: Math.round(performance.now() - t0),
+                 order_index: idx, flicker_used: ev.flicker, loupe_used: ev.loupe,
+                 undone: undos[tr.id] || 0,
+                 ts: new Date().toISOString() };
+  idx++; save();
+  locked = true;
+  $("mask").style.display = "block";
+  setTimeout(() => {
+    $("mask").style.display = "none";
+    render();
+    locked = false;
+  }, 150);
+}
+
+function setLoupe(scale, ox, oy) {
+  document.querySelectorAll(".pimg, #fimg").forEach(im => {
+    im.style.transform = `scale(${scale})`;
+    if (ox !== undefined) im.style.transformOrigin = `${ox}% ${oy}%`;
+  });
+}
+document.addEventListener("mousemove", (e) => {
+  if (!loupe) return;
+  const im = flickOn ? $("fimg") : document.querySelector(".pimg");
+  if (!im) return;
+  const r = im.getBoundingClientRect();
+  const x = Math.min(100, Math.max(0, 100 * (e.clientX - r.left) / r.width));
+  const y = Math.min(100, Math.max(0, 100 * (e.clientY - r.top) / r.height));
+  setLoupe(2, x, y);
+});
+
+function finish() {
+  $("panels").innerHTML = ""; $("opts").innerHTML = ""; $("flick").style.display = "none";
+  $("q").innerHTML = `<div id="done"><h2 style="color:#d6ffe0">All ${T.length} trials done.</h2>
+    <p>Press <b>Export CSV</b> and send me the file.</p></div>`;
+  $("fill").style.width = "100%";
+}
+
+function exportCsv() {
+  const head = ["trial_id", "task", "response", "rt_ms", "order_index",
+                "flicker_used", "loupe_used", "undone", "ts"];
+  const meta = ["bundle_root", "rubric_version", "rater", "session_start",
+                "manifest_n", "exported_at"];
+  const mv = [M.bundle_root || "", M.rubric_version || "", RATER, SESSION,
+              T.length, new Date().toISOString()];
+  const rows = [head.concat(meta).join(",")];
+  T.forEach(tr => { const a = ans[tr.id];
+    if (a) rows.push(head.map(h => a[h]).concat(mv).join(",")); });
+  const b = new Blob([rows.join("\n")], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(b);
+  a.download = `rdr_labels_${RATER}_${Object.keys(ans).length}.csv`; a.click();
+  const n = Object.keys(ans).length;
+  $("st").textContent = n < T.length
+    ? `exported ${n} of ${T.length} - INCOMPLETE, keep the tab to continue`
+    : `exported ${n} of ${T.length}`;
+}
+
+document.addEventListener("keydown", (e) => {
+  // e.code, not e.key: with a Cyrillic layout active the letter keys report
+  // Russian characters and every shortcut would be dead.
+  if (e.metaKey || e.ctrlKey || e.altKey) return;   // accelerators are not answers
+  if (e.repeat) return;                             // a held key must not march
+  const code = e.code;
+  const digit = { Digit0: "0", Digit1: "1", Digit2: "2", Digit3: "3",
+                  Numpad0: "0", Numpad1: "1", Numpad2: "2", Numpad3: "3" }[code];
+
+  if (code === "Space") {
+    e.preventDefault();
+    const tr = T[idx]; if (!tr || paused || locked) return;
+    ev.flicker++;
+    if (!flickOn) { flickOn = true; $("panels").style.display = "none";
+                    $("flick").style.display = "block"; flickSide = 0; }
+    else flickSide ^= 1;
+    $("fimg").src = tr.images[flickSide];
+    return;
+  }
+  if (code === "KeyZ") {
+    if (paused) return;
+    loupe = !loupe; ev.loupe++;
+    if (!loupe) setLoupe(1, 50, 50);
+    return;
+  }
+  if (code === "KeyU") {
+    if (paused || locked) return;
+    if (idx > 0) {
+      idx--;
+      const id = T[idx].id;
+      if (ans[id]) { undos[id] = (undos[id] || 0) + 1; delete ans[id]; }
+      save(); render();
+      $("st").textContent = "undo recorded";
+    }
+    return;
+  }
+  if (code === "KeyP") {
+    paused = !paused;
+    if (paused) { pauseAt = performance.now(); }
+    else if (pauseAt) { t0 += performance.now() - pauseAt; pauseAt = 0; }
+    $("stage").style.visibility = paused ? "hidden" : "visible";
+    $("st").textContent = paused ? "PAUSED - press P" : "";
+    return;
+  }
+  const k = (code === "KeyX") ? "x" : digit;
+  if (!k) return;
+  const tr = T[idx];
+  if (!tr) return;
+  // a key that is not an option for THIS question is ignored, rather than
+  // recorded and silently dropped by the analysis later
+  if (!SPEC[tr.task].opts.some(o => o[0] === k)) {
+    $("st").textContent = "not an option here";
+    return;
+  }
+  answer(k);
+});
+window.addEventListener("wheel", e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+boot();
+</script>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hero v3: adds the delivered-error TARGET map column (reviewer request)
+"""Hero v3: adds the delivered-error TARGET map column (internal-review request)
 and a shared color scale for the direct-error and target maps per row.
 
 Columns: input x | shipped C(x) | orbit member | orbit disagreement U |

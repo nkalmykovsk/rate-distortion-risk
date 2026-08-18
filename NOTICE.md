@@ -45,3 +45,8 @@ Flickr source URLs and license ids: `analysis/gallery_attribution.csv`
 Strips are derivative scientific visualizations (codec reconstructions of
 the source image). COCO val2017 id 288062 (CC BY-NC-ND 2.0) was considered
 for the StableCodec strip and **excluded**: ND forbids derivatives.
+
+The human panel data in `study/` (labels, key, reports) are our own data,
+released under CC BY 4.0. Raters are identified only by opaque pre-issued
+tokens; no personal information was collected or is contained in this
+repository.
