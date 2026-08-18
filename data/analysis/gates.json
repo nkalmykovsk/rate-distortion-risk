@@ -1,0 +1,18 @@
+{
+  "G1_tail": true,
+  "mse_p95_thr": 0.05801132321357723,
+  "G2_pred": false,
+  "G2_soft_auroc": true,
+  "best_auroc": 0.973017978190392,
+  "G3_control": false,
+  "coverage_valid": true,
+  "tau": 0.2876255333423614,
+  "base_loss_rate": 0.7277970011534025,
+  "e3_0312": {
+    "G3_control": false,
+    "coverage_valid": true,
+    "tau": 0.2876255333423614,
+    "base_loss_rate": 0.020761245674740483
+  },
+  "decoder_gain_ratio_gen_vs_mse": 97.9144497318974
+}

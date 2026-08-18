@@ -1,0 +1,82 @@
+SELFTEST RESULTS
+  [PASS] consensus computed
+  [PASS] deadline exclusion counted
+  [PASS] bundle mismatches reported
+  [PASS] author separated
+  [PASS] partial agreement
+  [PASS] device table
+  [PASS] side bias
+  [PASS] flip curve
+  [PASS] R=2 per-adjudicator branch
+
+--- R=3 run tail ---
+certificate ids: 400 | deadline: 2026-08-23 20:59:00+00:00 | expected bundle: 4ac9919422651b24
+complete panel raters: ['aaaa1111', 'bbbb2222', 'cccc3333']
+partial: {'dddd4444': 50}
+author tokens (reliability set): ['eeee5555']
+rows after deadline (excluded): 1 | bundle-prefix mismatches (reported, kept): 2500
+
+QC per panel rater
+  aaaa1111: catch0 0.88 | retest 0.33 | X 3.9% | RT med 4.0s, <400ms 0.0% | devices Counter({'desktop': 612})
+  bbbb2222: catch0 0.75 | retest 0.33 | X 3.8% | RT med 4.0s, <400ms 0.0% | devices Counter({'desktop': 612})
+  cccc3333: catch0 0.88 | retest 0.23 | X 3.9% | RT med 4.0s, <400ms 0.0% | devices Counter({'mobile': 612})
+
+panel harm rate (majority, tie->1): 27.0% of 400; per-rater ['33.0%', '33.8%', '35.5%']
+pairwise agreement 0.562 | chance-corrected 0.024
+
+harm by device (pooled panel answers):
+           n   harm
+mode               
+desktop  800  0.334
+mobile   400  0.355
+
+desktop-dominant subpanel skipped: 2 < 3
+
+PRIMARY: certificate under the panel-consensus loss
+ alpha  marginal   ship  cal_events exceed
+0.0200    0.0120 0.0231     54.1250   5/40
+0.0500    0.0425 0.1295     54.1250  11/40
+0.1000    0.0915 0.3580     54.1250  15/40
+
+sensitivity: strict loss 1{response in {3,x}}
+ alpha  marginal   ship  cal_events exceed
+0.0200    0.0165 0.7320      4.0000  14/40
+0.0500    0.0200 0.9950      4.0000   0/40
+0.1000    0.0200 0.9950      4.0000   0/40
+
+per-rater certificates (alpha=0.05)
+  aaaa1111: ship 8.4% risk 0.0436
+  bbbb2222: ship 12.6% risk 0.0455
+  cccc3333: ship 9.6% risk 0.0416
+partial dddd4444: n=50 agreement with consensus 0.70
+author eeee5555: n=400 agreement with consensus 0.73 | author harm 0.0% vs panel 27.0%
+
+side bias: harm 25.4% (n=205) vs 28.7% (n=195), diff +3.4% (+-8.7%)
+
+bootstrap (B=2000) alpha=0.05: ship [8.3%, 23.7%] risk [0.0408, 0.0546]
+adversarial flips to exceed alpha=0.05: >60 of 400
+
+--- R=2 run tail ---
+certificate ids: 400 | deadline: 2026-08-23 20:59:00+00:00 | expected bundle: 4ac9919422651b24
+complete panel raters: ['aaaa1111', 'bbbb2222']
+partial: {'dddd4444': 50}
+author tokens (reliability set): ['eeee5555']
+rows after deadline (excluded): 1 | bundle-prefix mismatches (reported, kept): 1888
+
+QC per panel rater
+  aaaa1111: catch0 0.88 | retest 0.33 | X 3.9% | RT med 4.0s, <400ms 0.0% | devices Counter({'desktop': 612})
+  bbbb2222: catch0 0.75 | retest 0.33 | X 3.8% | RT med 4.0s, <400ms 0.0% | devices Counter({'desktop': 612})
+
+PANEL HAS 2 MEMBER(S) < 3: consensus is not computed; per-adjudicator results follow, to be reported in per-adjudicator wording.
+
+  adjudicator aaaa1111: harm 33.0%
+ alpha  marginal   ship  cal_events exceed
+0.0200    0.0131 0.0184     65.1750   9/40
+0.0500    0.0436 0.0845     65.1750  12/40
+0.1000    0.0971 0.2786     65.1750  16/40
+
+  adjudicator bbbb2222: harm 33.8%
+ alpha  marginal   ship  cal_events exceed
+0.0200    0.0133 0.0391     67.9750   8/40
+0.0500    0.0455 0.1264     67.9750  13/40
+0.1000    0.0948 0.2691     67.9750  11/40
