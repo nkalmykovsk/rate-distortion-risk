@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cross-metric validation of E5 and E2 (professor pass).
+"""Cross-metric validation of E5 and E2.
 
 Select best-of-orbit BY DINOv2, evaluate the selection in CLIP space, LPIPS
 (one tier), and PSNR. Also: winner-variant histogram, adaptive-vs-fixed-variant

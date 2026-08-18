@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """Round-8: per-image license/attribution for the public gallery.
 
-Downloads the official COCO val2017 image-info annotations (~1 MB zip
-'image_info' variant is not public; we use the captions zip's images block
-via the annotations_trainval2017 zip already popular, but to stay light we
-fetch the per-image metadata from the COCO API mirror JSON). Simplest robust
-route: the val2017 'instances' JSON inside annotations_trainval2017.zip.
-Extracts flickr_url, coco_url, and license for the gallery image ids.
+Reads the images block of captions_val2017.json from the official COCO
+annotations_trainval2017.zip (downloaded once, cached under data/) and
+writes flickr_url, coco_url and license for the gallery image ids to
+analysis/gallery_attribution.csv.
 """
 import io
 import json
