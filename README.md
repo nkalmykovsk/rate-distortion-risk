@@ -67,6 +67,25 @@ level).
 The dish contents are re-invented per member: the phenomenon is generative,
 not diffusion-specific.
 
+### Does more bitrate fix it? The image converges; the face does not
+![rate ladder](data/gallery/08_rate_ladder_codlite.jpg)
+The same image through all four CoD-Lite rates: the invented banner text
+returns to "adidas" and the delivered semantic error falls
+0.41 -> 0.18 -> 0.045 -> 0.013. Convergence is per-image, not just on
+average: over the whole corpus, 95.2% of the 867 images have strictly
+decreasing e0 across the four rates, and 100% are better at 0.125 bpp than
+at 0.0039 (from `data/runs/codlite_*/measures.csv`).
+
+![face resynthesis](data/gallery/09_face_resynthesis_codlite.jpg)
+Zoom on the face of that same ladder, though: at every rate, including the
+highest, the decoder synthesizes a plausible face rather than transmitting
+the real one; the whole image is a 4096-byte payload at 0.125 bpp, so
+identity cannot fit in the bitstream. The global metric barely notices
+(e0 = 0.013) while a viewer looks at the face first: the metric-vs-human
+gap that E7 quantifies. Decodes regenerated with the public checkpoints
+(sha256-verified against `data/analysis/checkpoint_hashes_v4.txt`);
+rebuild both figures with `harness/fig_ladder_strip.py`.
+
 **Determinism is the disguise, not the cure.** Every codec above is
 bit-exactly deterministic: two independent encodes give identical bitstreams
 on all 867 images at every rate, and identical decoded pixels at all primary
