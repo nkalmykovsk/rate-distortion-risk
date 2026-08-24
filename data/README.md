@@ -112,9 +112,16 @@ every gallery image).
 
 ## gallery/
 
-Seven strips (input, shipped reconstruction, orbit members) referenced from the
-top-level README, plus `candidates.csv` with the `S_max` and `e0` of every
-candidate image considered, so the picks can be checked for cherry-picking.
+Seven orbit strips (input, shipped reconstruction, orbit members) referenced
+from the top-level README, plus `candidates.csv` with the `S_max` and `e0` of
+every candidate image considered, so the picks can be checked for
+cherry-picking. `08_rate_ladder_codlite.jpg` and
+`09_face_resynthesis_codlite.jpg` are the rate-ladder figures (one image,
+all four CoD-Lite rates, plus its face crop): decodes regenerated with the
+public checkpoints, sha256-verified against
+`analysis/checkpoint_hashes_v4.txt`; rebuild with
+`../harness/fig_ladder_strip.py`. Source and license of every gallery image:
+`analysis/gallery_attribution.csv`.
 
 ## legacy/
 

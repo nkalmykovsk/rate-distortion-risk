@@ -5,6 +5,17 @@ paper itself is under review, so nothing here is tagged as a release yet.
 
 ## 2026-08-24
 
+### Added
+
+- `data/gallery/08_rate_ladder_codlite.jpg` and
+  `data/gallery/09_face_resynthesis_codlite.jpg`: the same image decoded at
+  all four CoD-Lite rates (the invented banner text returns to "adidas";
+  per-image e0 is strictly decreasing across the four rates for 95.2% of the
+  corpus) and the face crop of that ladder (a plausible face is synthesized
+  at every rate). Decodes regenerated with the public checkpoints,
+  sha256-verified against `data/analysis/checkpoint_hashes_v4.txt`;
+  rendering script `harness/fig_ladder_strip.py`.
+
 ### Fixed
 
 - Documentation wrongly described the `tau` stored in `data/analysis/gates.json`
