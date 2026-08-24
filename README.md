@@ -1,7 +1,6 @@
 # False Certainty in Generative Image Compression: Rate-Distortion-Risk and Certified Deployment
 
-Code, measurements, and reproducibility package for the paper
-**"False Certainty in Generative Image Compression: Rate-Distortion-Risk and Certified Deployment"** (N. I. Kalmykov, A.-H. Phan).
+Code, measurements, and reproducibility package for the paper (N. I. Kalmykov, A.-H. Phan).
 
 Deterministic generative image codecs (one-step diffusion, GAN) decode a
 single, confident reconstruction. This confidence is unwarranted:
@@ -38,35 +37,6 @@ instability silently.
 OCR character error rate is 1.0, i.e., every reading is wrong, and every
 reading is different (paper, E1).
 
-### A crowd that dissolves differently every time (CoD-Lite, 0.0039 bpp)
-![crowd](data/gallery/04_crowd_dissolves_codlite0039.jpg)
-Hundreds of people and umbrellas become different abstract textures per
-member. Note that the shipped reconstruction *looks* plausible (the
-sender-side error `e0` = 0.25 is low, vs the 0.40 tier median). This is the "fragile-but-looks-fine" subpopulation the
-orbit diagnostic exposes.
-
-### Object identity morphs (CoD-Lite, 0.0039 bpp)
-![object morph](data/gallery/05_object_morph_codlite0039.jpg)
-The skateboard-and-shoe becomes a different sculpture-like object per member.
-
-### The same phenomenon in an independent one-step diffusion codec (StableCodec, 0.029 bpp)
-![stablecodec people](data/gallery/06_people_reinvented_stablecodec.jpg)
-The two people on the boat are re-drawn (pose and limbs differ per orbit
-member; the subject is small in the frame, so zoom in) while every
-reconstruction stays perfectly plausible. Two architecturally unrelated
-diffusion codecs show the same heavy-tailed instability (paper, E1: 38.2 % vs
-43.8 % of images above the MSE codec's 95th percentile at the adjacent rate), and
-the certification protocol replicates on a full four-rate StableCodec ladder
-(0.0078-0.029 bpp): naive per-tier calibration violates every target by
-1.9-2.2×, the α/M budget certifies marginal harm 0.004/0.029/0.060 ≤ α (empirical
-fallback-inclusive total 0.007/0.031/0.061, above α in 1/40 splits per
-level).
-
-### And in a GAN codec (MS-ILLM, 0.053 bpp)
-![gan dish](data/gallery/07_dish_reinvented_msillm.jpg)
-The dish contents are re-invented per member: the phenomenon is generative,
-not diffusion-specific.
-
 ### Does more bitrate fix it? The image converges; the face does not
 ![rate ladder](data/gallery/08_rate_ladder_codlite.jpg)
 The same image through all four CoD-Lite rates: the invented banner text
@@ -85,6 +55,23 @@ identity cannot fit in the bitstream. The global metric barely notices
 gap that E7 quantifies. Decodes regenerated with the public checkpoints
 (sha256-verified against `data/analysis/checkpoint_hashes_v4.txt`);
 rebuild both figures with `harness/fig_ladder_strip.py`.
+
+### A crowd that dissolves differently every time (CoD-Lite, 0.0039 bpp)
+![crowd](data/gallery/04_crowd_dissolves_codlite0039.jpg)
+Hundreds of people and umbrellas become different abstract textures per
+member, while the shipped reconstruction *looks* plausible and the
+sender-side error is low (`e0` = 0.25 vs the 0.40 tier median). This is the
+"fragile-but-looks-fine" subpopulation the orbit diagnostic exposes.
+
+### Not a one-codec artifact (MS-ILLM GAN, 0.053 bpp)
+![gan dish](data/gallery/07_dish_reinvented_msillm.jpg)
+The dish contents are re-invented per member in a GAN codec: the phenomenon
+is generative, not diffusion-specific. An architecturally unrelated second
+diffusion codec behaves the same way: StableCodec shows the same heavy tail
+(38.2 % vs 43.8 % of images above the MSE codec's 95th percentile at the
+adjacent rate, paper E1), and the whole certification protocol replicates on
+its four-rate ladder (paper E3; strip:
+`data/gallery/06_people_reinvented_stablecodec.jpg`).
 
 **Determinism is the disguise, not the cure.** Every codec above is
 bit-exactly deterministic: two independent encodes give identical bitstreams
@@ -112,10 +99,10 @@ class + IoU ≥ 0.5 matching, score ≥ 0.7; images with ≥ 1 object):
 An imperceptible input change flips the *detected object set* of generative
 reconstructions 3.6-6.4× more (median) than for the MSE-optimized neural
 codec.
-Caveats we keep visible: part of the "any change" floor (~51 % even for MSE)
-is detector jitter on borderline objects; JPEG's 0.122 reflects noise moving
-its visible block artifacts, a different failure mode from confident content
-replacement. Full per-image tables: `data/analysis/task_orbit_*.csv`.
+Part of the ~51 % "any change" floor is detector jitter on borderline
+objects, and JPEG's 0.122 is noise moving its visible block artifacts, a
+different failure mode from confident replacement. Full per-image tables:
+`data/analysis/task_orbit_*.csv`.
 
 ## What the paper does about it
 
@@ -156,9 +143,6 @@ full table, scripts and raw model outputs in [`study/`](study/)):
 
 The best judge matches the author's agreement with the consensus and still
 misses a fifth of panel-flagged alterations; none reaches a panel member.
-Capability tier dominates: reasoning effort moves kappa by at most 0.04 in
-paired runs, and quantization of the judge changes its verdict on 8.5% of
-pairs without moving agreement.
 
 ## Demo notebooks
 
