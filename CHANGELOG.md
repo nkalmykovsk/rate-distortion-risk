@@ -3,6 +3,26 @@
 Notable changes to this repository. Dates are the days the work was done; the
 paper itself is under review, so nothing here is tagged as a release yet.
 
+## 2026-08-24
+
+### Fixed
+
+- Documentation wrongly described the `tau` stored in `data/analysis/gates.json`
+  as the paper's loss threshold. The loss threshold is refit inside every
+  design split by `harness/fc_routing_bench3.py` (95th percentile of the MSE
+  codec's delivered error; split mean 0.278); the stored 0.2876 is the
+  pilot-era source-perturbation p95, kept only as a gate record. Corrected in
+  `README.md`, `data/README.md` and `study/README_STUDY.md`.
+- On the 400 human-study pairs the per-split tau-rule flags 19.6% (split
+  mean), not 17.2% (a single full-corpus threshold gives 17.2%): the paper's
+  E7 comparison is 64.2% vs 19.6%, a 3.3x ratio. Added
+  `study/benchmark/m13_tau_rule_panel.py`, which rederives the split-mean
+  flag rate and the tau-rule kappa (-0.01) from the shipped tables and
+  labels, and a demo-notebook note separating the tutorial's full-corpus
+  threshold from the per-split procedure.
+- `study/benchmark/m12_openrouter_finish.py`: machine-specific absolute
+  paths replaced with environment-variable overrides.
+
 ## 2026-08-18
 
 ### Added
@@ -15,12 +35,12 @@ paper itself is under review, so nothing here is tagged as a release yet.
 - `study/benchmark/`: the post-lock comparison of automatic judges against the
   panel consensus. Scripts for the embedding metrics, the open vision-language
   models and the closed API judges, with raw model outputs and per-pair token
-  spend.
+  spend, plus a paired test of reasoning mode on open weights.
 - `data/README.md`: a manifest of every table in `data/`, grouped by experiment,
   with column meanings and the canonical table for each number in the paper.
-- `data/analysis/gates.json`: the pre-registered gate outcomes and the fitted
-  threshold tau = 0.2876255, without which the 17.2% harm rate cannot be
-  derived from the repository.
+- `data/analysis/gates.json`: the pre-registered pilot gate outcomes, kept for
+  the audit trail (its `tau` field is the pilot-era source-perturbation p95,
+  not the paper's loss threshold; see `data/README.md`).
 - README section on whether an automatic judge can replace the human panel,
   with the leaderboard of the judges we ran.
 - This changelog and `CITATION.cff`.

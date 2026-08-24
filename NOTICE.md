@@ -8,7 +8,7 @@ Everything listed below belongs to its respective owners and is covered by
 neither license above.
 
 ## Datasets (inputs and the gallery strips derived from them)
-- **Kodak PhotoCD test set** (kodim01–24): unrestricted research use.
+- **Kodak PhotoCD test set** (kodim01-24): unrestricted research use.
 - **DIV2K** (Agustsson & Timofte, CVPRW 2017): academic use per the DIV2K
   license.
 - **COCO val2017** (Lin et al., ECCV 2014): images originate from Flickr

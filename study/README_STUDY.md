@@ -78,6 +78,7 @@ chains except MiMo, which cannot disable them).
 | GPT-5.6 Sol, reasoning minimal | closed API, Aug 2026 | 0.696 | 0.382 | 65.0% | 78.6% |
 | Gemma 4 31B (4-bit) | VLM, Aug 2026 | 0.703 | 0.312 | 43.0% | 55.6% |
 | Qwen3-VL-8B | VLM, Oct 2025 | 0.637 | 0.239 | 49.0% | 58.4% |
+| Qwen3.8-27B, reasoning (bf16) | VLM, Aug 2026 | 0.643 | 0.268 | 54.0% | 64.0% |
 | Qwen3.8-27B (bf16) | VLM, Aug 2026 | 0.603 | 0.168 | 24.0% | 31.5% |
 | Qwen3.8-27B (4-bit) | VLM, Aug 2026 | 0.600 | 0.158 | 19.2% | 26.5% |
 | GPT-5.6 Terra, reasoning medium | closed API | 0.636 | 0.226 | 32.8% | 42.4% |
@@ -111,6 +112,16 @@ judge to reach the panel's own base rate (64.0% declared vs 64.2%) and
 exceeds the author's agreement with the consensus (kappa 0.42 vs 0.32)
 while remaining below every panel member (0.51-0.69).
 
+**Reasoning mode, open weights.** Qwen3.8-27B is the one open model here
+whose reasoning can be switched off on the same weights, so it gives the paired
+test the closed APIs cannot. Decoded with the vendor's recommended sampling for
+reasoning mode (temperature 1.0, top_p 0.95, top_k 20; greedy is discouraged
+there) and a trace of about 1000 tokens per pair, agreement with the panel rises
+from kappa 0.168 to 0.268 and recall from 32% to 64%: reasoning flips 136 of the
+400 verdicts, 92 towards the panel and 44 away (binomial p = 5e-5). It still does
+not pass the best non-reasoning open judge (Gemma 4, kappa 0.312), and the gap to
+the weakest panel member (0.51) is untouched.
+
 Readings: scale buys precision without courage (32B flags little but flags
 right); reasoning buys courage without sight (MiMo flags like the strictest
 human but at near-base-rate precision); only generation change (Qwen3-VL,
@@ -121,9 +132,18 @@ per-pair answers.
 
 ## Notes for reproducers (deviations and pitfalls)
 
-- tau = 0.2876255 (design-split 95th percentile of the MSE codec's
-  received-condition error) is stored in `../data/analysis/gates.json`. On the
-  400 panel pairs the tau-rule flags 17.2% (15.1% on all 867).
+- The loss threshold is refitted inside every split: `harness/fc_routing_bench3.py`
+  takes tau as the 95th percentile of the MSE codec's delivered error
+  (`rp_pj90`) on that split's design indices, which averages 0.278 over the 40
+  splits and flags 19.6% of the 400 panel pairs. The `tau` stored in
+  `../data/analysis/gates.json` (0.2876) is a different, earlier quantity: the
+  95th percentile of the source-perturbation error over the full corpus, kept
+  only as a record of the pilot gates. Do not use it as the loss threshold.
+- `benchmark/m13_tau_rule_panel.py` rederives the E7 comparison from the
+  shipped tables and labels alone: the per-split tau (mean 0.278), the
+  tau-rule flag rate on the 400 panel pairs (19.6% split mean; the panel's
+  64.2% is 3.3x that) and the tau-rule kappa vs the panel consensus (-0.01
+  split mean, the Table I row). Output: `benchmark/tau_rule_panel_splits.csv`.
 - The graded sensitivity loss (0, 0, 0.5, 1) promised in PROTOCOL 5.4 was
   not implemented in the frozen pipeline; the "Fleiss kappa" of Amendment
   3.2 is implemented as pooled pairwise chance-corrected agreement (0.240).

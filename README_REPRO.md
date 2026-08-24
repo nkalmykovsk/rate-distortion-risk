@@ -1,7 +1,7 @@
 # Audit and reproduction package
 
 For the paper "False Certainty in Generative Image Compression:
-Rate-Distortion-Risk and Certified Deployment". Package v14, 2026-08-18.
+Rate-Distortion-Risk and Certified Deployment". Package v16, 2026-08-24.
 
 **How `harness/` is organized.** `fc_*.py` are the pipeline stages in the order
 they run (orbit measurement, holdout conditions, routing bench, figures).

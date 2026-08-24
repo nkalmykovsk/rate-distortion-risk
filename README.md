@@ -57,8 +57,8 @@ reconstruction stays perfectly plausible. Two architecturally unrelated
 diffusion codecs show the same heavy-tailed instability (paper, E1: 38.2 % vs
 43.8 % of images above the MSE codec's 95th percentile at the adjacent rate), and
 the certification protocol replicates on a full four-rate StableCodec ladder
-(0.0078–0.029 bpp): naive per-tier calibration violates every target by
-1.9–2.2×, the α/M budget certifies marginal harm 0.004/0.029/0.060 ≤ α (empirical
+(0.0078-0.029 bpp): naive per-tier calibration violates every target by
+1.9-2.2×, the α/M budget certifies marginal harm 0.004/0.029/0.060 ≤ α (empirical
 fallback-inclusive total 0.007/0.031/0.061, above α in 1/40 splits per
 level).
 
@@ -91,7 +91,7 @@ class + IoU ≥ 0.5 matching, score ≥ 0.7; images with ≥ 1 object):
 | JPEG | 0.389 | 0.122 | 60.2 % |
 
 An imperceptible input change flips the *detected object set* of generative
-reconstructions 3.6–6.4× more (median) than for the MSE-optimized neural
+reconstructions 3.6-6.4× more (median) than for the MSE-optimized neural
 codec.
 Caveats we keep visible: part of the "any change" floor (~51 % even for MSE)
 is detector jitter on borderline objects; JPEG's 0.122 reflects noise moving
@@ -114,9 +114,9 @@ replacement. Full per-image tables: `data/analysis/task_orbit_*.csv`.
    errors in the tested setting at AUROC 0.986.
 4. **Validates the loss against humans**: a pre-registered three-rater panel
    judged all 400 delivered pairs at 0.0156 bpp. The panel finds 64.2% of
-   delivered reconstructions content-altered, 3.7× the metric threshold's
-   17.2%; the certificate transfers to the human loss verbatim (ships 7.2%
-   at α = 0.05, risk 0.042), while e0's within-metric AUROC of 0.996
+   delivered reconstructions content-altered, 3.3× the metric threshold's
+   19.6% (split mean); recalibrated on the panel labels, the certificate
+   holds on the human loss (ships 7.2% at α = 0.05, risk 0.042), while e0's within-metric AUROC of 0.996
    collapses to 0.52 against human judgment. Protocol, frozen analysis,
    pseudonymized labels and the judge benchmark: [`study/`](study/).
 
