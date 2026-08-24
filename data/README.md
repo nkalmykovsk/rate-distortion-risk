@@ -44,11 +44,14 @@ configurations and this directory holds fifteen.
 
 ## analysis/
 
-**Thresholds and gates.** `gates.json` holds the pre-registered gate outcomes
-and the fitted threshold: `tau` = 0.2876255 is the design-split 95th percentile
-of the MSE codec's received-condition error, and every `1{d > tau}` loss in the
-paper uses it. `mse_p95_thr` is the corresponding orbit-spread threshold used
-for the E1 tail fractions.
+**Thresholds and gates.** `gates.json` records the pilot gate outcomes and two
+thresholds, neither of which is the loss threshold of the paper. Its `tau`
+(0.2876) is the 95th percentile of the MSE codec's *source-perturbation* error
+over the full corpus; the loss used in E3 and E7 is thresholded per split by
+`harness/fc_routing_bench3.py`, which takes the 95th percentile of the MSE
+codec's *delivered* error (`rp_pj90`) on that split's design indices (0.278 on
+average). `mse_p95_thr` (0.058) is the orbit-spread threshold behind the E1 tail
+fractions.
 
 **E1, instability is heavy-tailed.** `e1_tails.csv` is the canonical table:
 per codec, `S_med`, `S_p95`, `S_p99`, `tail_frac_vs_mse_p95` (0.9654, 0.7497,
