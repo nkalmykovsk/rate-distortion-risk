@@ -112,8 +112,8 @@ every gallery image).
 
 ## gallery/
 
-Seven orbit strips (input, shipped reconstruction, orbit members) referenced
-from the top-level README, plus `candidates.csv` with the `S_max` and `e0` of
+Seven orbit strips (input, shipped reconstruction, orbit members; five are
+shown in the top-level README), plus `candidates.csv` with the `S_max` and `e0` of
 every candidate image considered, so the picks can be checked for
 cherry-picking. `08_rate_ladder_codlite.jpg` and
 `09_face_resynthesis_codlite.jpg` are the rate-ladder figures (one image,

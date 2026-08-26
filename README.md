@@ -19,60 +19,21 @@ of the *same image* under imperceptible perturbations, all deterministic
 outputs of one codec at one rate. The differences are content the codec
 invented.
 
-### A different scene per re-encode (CoD-Lite, 0.0039 bpp)
 ![scene invention](data/gallery/01_scene_invention_codlite0039.jpg)
-The child and the room are re-invented differently in every orbit member
-(orbit spread S = 0.60: the highest in the corpus).
 
-### A different person (CoD-Lite, 0.0039 bpp)
 ![identity change](data/gallery/02_identity_change_codlite0039.jpg)
-The young man becomes an elderly person; the resampled input decodes to yet
-another identity. Any downstream consumer of such reconstructions inherits this
-instability silently.
 
-### Text becomes confident pseudo-glyphs (CoD-Lite, 0.0039 bpp)
 ![text pseudo-glyphs](data/gallery/03_text_pseudoglyphs_codlite0039.jpg)
-"adidas" is replaced by a *different* set of invented glyphs in each member
-(zoom in: the letter shapes, and even the glyph count, vary member to member):
-OCR character error rate is 1.0, i.e., every reading is wrong, and every
-reading is different (paper, E1).
 
 ### Does more bitrate fix it? The image converges; the face does not
+
 ![rate ladder](data/gallery/08_rate_ladder_codlite.jpg)
-The same image through all four CoD-Lite rates: the invented banner text
-returns to "adidas" and the sender-side error `e0` falls
-0.41 -> 0.18 -> 0.045 -> 0.013 (values recomputed from the regenerated
-decodes, see the strip footer). Convergence is per-image, not just on
-average: over the whole corpus, 95.2% of the 867 images have strictly
-decreasing e0 across the four rates, and 100% are better at 0.125 bpp than
-at 0.0039 (from `data/runs/codlite_*/measures.csv`).
 
 ![face resynthesis](data/gallery/09_face_resynthesis_codlite.jpg)
-Zoom on the face of that same ladder, though: at every rate, including the
-highest, the decoder synthesizes a plausible face rather than transmitting
-the real one; the whole image is a 4096-byte payload at 0.125 bpp, so
-identity cannot fit in the bitstream. The global metric barely notices
-(e0 = 0.013) while a viewer looks at the face first: the metric-vs-human
-gap that E7 quantifies. Decodes regenerated with the public checkpoints
-(sha256-verified against `data/analysis/checkpoint_hashes_v4.txt`);
-rebuild both figures with `harness/fig_ladder_strip.py`.
 
-### A crowd that dissolves differently every time (CoD-Lite, 0.0039 bpp)
 ![crowd](data/gallery/04_crowd_dissolves_codlite0039.jpg)
-Hundreds of people and umbrellas become different abstract textures per
-member, while the shipped reconstruction *looks* plausible and the
-sender-side error is low (`e0` = 0.25 vs the 0.40 tier median). This is the
-"fragile-but-looks-fine" subpopulation the orbit diagnostic exposes.
 
-### Not a one-codec artifact (MS-ILLM GAN, 0.053 bpp)
 ![gan dish](data/gallery/07_dish_reinvented_msillm.jpg)
-The dish contents are re-invented per member in a GAN codec: the phenomenon
-is generative, not diffusion-specific. An architecturally unrelated second
-diffusion codec behaves the same way: StableCodec shows the same heavy tail
-(38.2 % vs 43.8 % of images above the MSE codec's 95th percentile at the
-adjacent rate, paper E1), and the whole certification protocol replicates on
-its four-rate ladder (paper E3; strip:
-`data/gallery/06_people_reinvented_stablecodec.jpg`).
 
 **Determinism is the disguise, not the cure.** Every codec above is
 bit-exactly deterministic: two independent encodes give identical bitstreams
