@@ -112,7 +112,7 @@ every gallery image).
 
 ## gallery/
 
-Seven orbit strips (input, shipped reconstruction, orbit members; five are
+Seven orbit strips (input, shipped reconstruction, orbit members; four are
 shown in the top-level README), plus `candidates.csv` with the `S_max` and `e0` of
 every candidate image considered, so the picks can be checked for
 cherry-picking. `08_rate_ladder_codlite.jpg` and
