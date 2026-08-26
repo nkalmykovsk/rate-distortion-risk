@@ -42,7 +42,7 @@ Run an object detector (DETR) on the decode of an image and on the decode of
 the same image with invisible noise added, and compare what it finds:
 
 | codec | bpp | change in detected objects (median, lower = better) | images with >= 1 object changed |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | CoD-Lite | 0.0039 | 0.200 | 64.5 % |
 | CoD-Lite | 0.0312 | 0.143 | 61.3 % |
 | StableCodec | 0.029 | **0.222** | 68.2 % |
@@ -54,56 +54,60 @@ For the generative codecs an invisible input change alters the detected
 objects 3.6-6.4x more than for the MSE codec: the invented content changes
 what downstream software decides, not just how pixels look. JPEG's 0.122 is
 different: its visible block artifacts shift, a failure the viewer can see.
-Per-image tables: [`data/analysis/`](data/analysis/).
+Summary table: [`task_orbit_summary.csv`](data/analysis/task_orbit_summary.csv); per-image: `data/analysis/task_orbit_<codec>.csv`.
 
 ## Methods and demo
 
-Everything below runs from the tables shipped in this repository: no
-checkpoints, no datasets, no GPU.
-
 | what the paper does | where to poke it |
 |---|---|
-| **Measure** the hidden instability: an orbit of K re-encodings exposes the spread behind the single confident decode | [`02_false_certainty_in_pictures`](demo/02_false_certainty_in_pictures.ipynb) |
-| **Certify** deployment: ship only when the conformal threshold keeps semantic harm <= your alpha; 9.7x fewer bits than the MSE codec at half the risk | [`01_certify_your_codec`](demo/01_certify_your_codec.ipynb): the certificate in ~20 lines, template for your own codec |
-| The trap: naive per-tier calibration violates alpha ~2x; an alpha/M budget fixes it | [`04_ladder_alpha_budget`](demo/04_ladder_alpha_budget.ipynb) |
+| **Certify** deployment: ship only when conformal calibration keeps semantic harm <= alpha; 9.7x fewer bits than the MSE codec at half the risk | [`01_certify_your_codec`](demo/01_certify_your_codec.ipynb): the certificate in ~20 lines, works on your codec |
+| **Measure** the hidden instability: K re-encodings expose the spread behind the one confident decode | [`02_false_certainty_in_pictures`](demo/02_false_certainty_in_pictures.ipynb) |
 | **Ship** a 132-byte error map that tells the receiver where not to trust the decode (AUROC 0.986) | [`03_error_map_132_bytes`](demo/03_error_map_132_bytes.ipynb): real serialization round trip |
-| **Validate** against humans: a pre-registered panel finds 64% of delivered images content-altered where the metric flags 20%; the metric's within-metric AUROC 0.996 collapses to 0.52 against human judgment | [`study/`](study/): frozen protocol, labels, judge benchmark |
+| The trap: naive per-tier calibration violates alpha ~2x; an alpha/M budget fixes it | [`04_ladder_alpha_budget`](demo/04_ladder_alpha_budget.ipynb) |
+| **Validate** against humans: a pre-registered panel finds 64% content-altered where the metric flags 20%; the metric's AUROC 0.996 collapses to 0.52 vs human judgment | [`study/`](study/): frozen protocol, labels, judge benchmark |
 
-### Can any automatic judge replace the human panel?
+### No automatic judge replaces the human panel
 
 We benchmarked 21 judges against the panel consensus (post-lock exploratory;
-full table, scripts and raw model outputs in [`study/`](study/)):
+full table, scripts and raw model outputs in [`study/`](study/)). **AUROC**:
+probability the judge scores a panel-flagged pair above a clean one (0.5 =
+coin flip, 1 = perfect). **kappa**: agreement with the panel's harmful /
+harmless verdict beyond chance (0 = chance, 1 = perfect; "-" means the judge
+outputs a score, not a verdict).
 
 | judge | AUROC | kappa vs panel |
-|---|---|---|
+|---|:---:|:---:|
 | GPT-5.6 Sol, high reasoning (closed API) | 0.71 | 0.42 |
 | Gemma 4 31B (best open VLM) | 0.70 | 0.31 |
 | DreamSim (human-similarity metric) | 0.66 | - |
+| Qwen3.8-27B, with reasoning | 0.64 | 0.27 |
 | Qwen3-VL-8B | 0.64 | 0.24 |
-| e0 / DINOv2 (the paper's score and metric) | 0.52 / 0.51 | - |
+| SigLIP2 | 0.63 | - |
+| Qwen3.8-27B, no reasoning | 0.60 | 0.17 |
+| orbit spread S (this paper) | 0.59 | - |
+| e0 / DINOv2 (this paper's score and metric) | 0.52 / 0.51 | - |
 | first author (reliability labels) | - | 0.32 |
 | panel raters, each vs consensus | - | 0.51-0.69 |
 
-The best judge matches the author's agreement with the consensus and still
-misses a fifth of panel-flagged alterations; none reaches a panel member.
+Reading the table: the best judge agrees with the panel less than any panel
+member does (0.42 vs 0.51-0.69) and misses a fifth of panel-flagged
+alterations. Reasoning lifts Qwen3.8-27B from 0.17 to 0.27, but the
+capability tier dominates. The paper's own score and metric sit at chance
+level: that is why the human study was necessary.
 
 ## Repository layout
 
 ```
 demo/       executed walkthrough notebooks (start here)
-harness/    all experiment code (see README_REPRO.md for the pipeline order)
-study/      the pre-registered human panel: protocol, frozen analysis, labels
-data/       every measurement, described file by file in data/README.md
-  analysis/   derived tables, one group per experiment
-  runs/       per-codec measures/manifest/postdec tables (867 images each)
-  gallery/    the concept figure + the strips above + candidates.csv
-  legacy/     superseded tables, kept so older numbers stay checkable
-  logs/       successful end-to-end run logs
+harness/    experiment code (pipeline order: README_REPRO.md)
+study/      pre-registered human panel: protocol, frozen analysis, labels
+data/       every measurement, file-by-file manifest in data/README.md
+  analysis/   derived tables per experiment
+  runs/       per-codec tables, 867 images each
+  gallery/    the strips above + candidates.csv
+  legacy/     superseded tables, kept checkable
+  logs/       end-to-end run logs
 ```
-
-Environment, checkpoint sha256 hashes, and the exact reproduction order are in
-`README_REPRO.md` and `data/analysis/checkpoint_hashes_v4.txt`. What changed and
-when: `CHANGELOG.md`.
 
 ## Citation
 
