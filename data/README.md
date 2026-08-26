@@ -115,11 +115,7 @@ every gallery image).
 Seven orbit strips (input, shipped reconstruction, orbit members) referenced
 from the top-level README, plus `candidates.csv` with the `S_max` and `e0` of
 every candidate image considered, so the picks can be checked for
-cherry-picking. `00_concept.jpg` is the top-level README concept figure: the
-orbit tiles of strip 03, the rate ladder and its face crop, and the
-single-tier certificate bars, which are recomputed from
-`analysis/bench_v3_single.csv` at render time; rebuild with
-`../harness/fig_concept.py`. `08_rate_ladder_codlite.jpg` and
+cherry-picking. `08_rate_ladder_codlite.jpg` and
 `09_face_resynthesis_codlite.jpg` are the rate-ladder figures (one image,
 all four CoD-Lite rates, plus its face crop): decodes regenerated with the
 public checkpoints, sha256-verified against

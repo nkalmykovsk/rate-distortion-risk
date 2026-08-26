@@ -3,6 +3,21 @@
 Notable changes to this repository. Dates are the days the work was done; the
 paper itself is under review, so nothing here is tagged as a release yet.
 
+## 2026-08-26
+
+### Changed
+
+- All gallery strips restyled for readability: larger panel labels centered
+  over each panel, plus a one-line takeaway caption under every strip saying
+  what changed and where. Image content unchanged. Tighter intro paragraph
+  in the README gallery section.
+
+### Removed
+
+- The concept figure added on 2026-08-25 (`data/gallery/00_concept.jpg`,
+  `harness/fig_concept.py`): the gallery strips carry the argument on their
+  own. The figure remains in the repository history.
+
 ## 2026-08-25
 
 ### Added
