@@ -12,16 +12,6 @@ apparent uncertainty while the actual uncertainty is large. The paper measures
 it at the encoder, certifies deployment around it with conformal risk control,
 and ships a 132-byte error map that localizes the damage.
 
-![concept: false certainty on one image, and the certificate](data/gallery/00_concept.jpg)
-
-*The paper in one figure: (a) at a fixed rate, imperceptible input changes
-decode to different invented content; (b) more bits make the image converge to
-the original; (c) the face never converges; (d) the conformal certificate
-ships 27.5/30.9/36.0% of images at a measured harm rate of 1.55/4.86/9.98%,
-below the targets α = 2/5/10% (means over the 40 splits of
-`data/analysis/bench_v3_single.csv`). Every panel is a real decode of COCO val
-000000090284; rebuild with `harness/fig_concept.py`.*
-
 ## The problem, on real images
 
 Each strip: the **input**, the **shipped reconstruction** `C(x)`, and decodes
