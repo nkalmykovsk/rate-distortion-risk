@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Round-5b: ORBIT-level detector instability (task-grounded false certainty).
+"""Orbit-level detector instability (task-grounded false certainty).
 
 For each codec: DETR detections on the shipped reconstruction C(x) vs the
 reconstructions of two benign orbit members, C(x+noise) and C(resample(x)).

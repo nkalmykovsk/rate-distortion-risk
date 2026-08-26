@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E6 v2: honest localization with the texture baseline from internal review.
+"""E6 v2: honest localization with the texture baseline.
 
 Target: top-decile DINO patches of the DELIVERED error d(x, PJ90(C(x))).
 Predictors (all sender-side): U = orbit token disagreement (5 aligned recons);

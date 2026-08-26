@@ -1,5 +1,5 @@
 #!/bin/bash
-# Round-6: complete provenance file v4.
+# Provenance file v4: checkpoint + environment hashes.
 set -u
 FP=/app/fc-pilot
 OUT=$FP/analysis/checkpoint_hashes_v4.txt

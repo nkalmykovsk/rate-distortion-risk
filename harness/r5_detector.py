@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Round-5: detector-grounded (task-level) validation of semantic change.
+"""Detector-grounded (task-level) validation, v1: input vs delivered.
+
+Superseded by r5_detector2.py: comparing input against delivered mixes the
+rate effect across codec families; use within-codec only.
 
 DETR (facebook/detr-resnet-50, pure-PyTorch NMS-free) on input x vs the
 DELIVERED reconstruction PJ90(C(x)). Task change TC = 1 - F1 between the two

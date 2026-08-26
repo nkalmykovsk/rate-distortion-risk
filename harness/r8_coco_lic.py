@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Round-8: per-image license/attribution for the public gallery.
+"""Per-image license/attribution for the public gallery.
 
 Reads the images block of captions_val2017.json from the official COCO
 annotations_trainval2017.zip (downloaded once, cached under data/) and

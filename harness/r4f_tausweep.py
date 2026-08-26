@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Round-4 (f): OFFICIAL post-decoder tau-sweep for the budget ladder.
+"""Post-decoder tau-sweep for the budget ladder.
 
 Mirrors fc_routing_bench3's budget-tiered block; only the tau percentile
 varies over {90, 92.5, 95, 97.5, 99} of the MSE codec's rp_pj90 on the

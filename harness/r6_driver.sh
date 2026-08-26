@@ -1,5 +1,5 @@
 #!/bin/bash
-# Round-6 driver: quantmap blob rerun -> manifests with pixel_deterministic
+# Driver: quantmap blob rerun -> manifests with pixel_deterministic
 # -> provenance v4 -> seed-robustness -> clean integration run (ft8 -> ft8it).
 set -u
 FP=/app/fc-pilot

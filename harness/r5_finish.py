@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Round-5: det/ham + manifest + runs layout for one StableCodec rate.
+"""Determinism/Hamming + manifest + runs layout for one StableCodec rate.
 
 Usage: r5_finish.py <ft-tag>   (e.g. ft8; sc_out folders live in sc_out_<tag>)
 Mirrors r4a_det_ham.py + r4b_manifest3.py exactly, parametrized by rate.

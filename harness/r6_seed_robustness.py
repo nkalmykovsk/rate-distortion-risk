@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Round-6: seed-robustness check for the E1 tail claim.
+"""Seed-robustness check for the E1 tail claim.
 
 The only orbit member with a random realization is gauss1 (legacy runs
 predate the crc32 seed fix). Recompute the E1 tail with the Gaussian member

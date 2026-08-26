@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Round-8: comprehensive fail-fast verification for the StableCodec driver.
+"""Comprehensive fail-fast verification for the StableCodec driver.
 
 Modes:
   post_compress <tag>: for every stage folder: rec AND bin contain exactly

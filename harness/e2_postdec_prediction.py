@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generator for the paper's E2 delivered-error claim (round-9: explicit
-allow-list of the ten scientific configurations; integration-run tags like
-ft8it/ft8it2 are audit artifacts and are deliberately excluded).
+"""Generator for the paper's E2 delivered-error claim (explicit allow-list of
+the ten scientific configurations; integration-run tags like ft8it/ft8it2
+are deliberately excluded).
 
 For every configuration with post-decoder measurements: AUROC of e0 (and
 S_max) for the top decile of the delivered error rp_pj90 = d(x, PJ90(C(x))).

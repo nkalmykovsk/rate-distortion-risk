@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Round-4 (a): real determinism + Hamming for StableCodec.
+"""Real determinism + Hamming for StableCodec.
 
 - sc_out/gen2 (second encode of the SAME input x) is renamed det2: it is the
   determinism check (pilot semantics: det = second-encode bitstream equality).
