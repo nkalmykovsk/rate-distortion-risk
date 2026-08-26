@@ -41,7 +41,7 @@ sampler.
 Run an object detector (DETR) on the decode of an image and on the decode of
 the same image with invisible noise added, and compare what it finds:
 
-| codec | bpp | change in detected objects (median) | images with >= 1 object changed |
+| codec | bpp | change in detected objects (median, lower = better) | images with >= 1 object changed |
 |---|---|---|---|
 | CoD-Lite | 0.0039 | 0.200 | 64.5 % |
 | CoD-Lite | 0.0312 | 0.143 | 61.3 % |
@@ -52,31 +52,22 @@ the same image with invisible noise added, and compare what it finds:
 
 For the generative codecs an invisible input change alters the detected
 objects 3.6-6.4x more than for the MSE codec: the invented content changes
-what downstream software decides, not just how pixels look. (JPEG's 0.122 is
-noise moving its visible block artifacts, a different failure mode; full
-per-image tables: `data/analysis/task_orbit_*.csv`.)
+what downstream software decides, not just how pixels look. JPEG's 0.122 is
+different: its visible block artifacts shift, a failure the viewer can see.
+Per-image tables: [`data/analysis/`](data/analysis/).
 
-## What the paper does about it
+## Methods and demo
 
-1. **Measures** the instability at the encoder from K re-encodings of a benign
-   orbit (finite-sample quantile bound).
-2. **Certifies deployment**: conformal risk control over a rate ladder
-   (ship / escalate / MSE-fallback) bounds the marginal semantic harm of
-   shipped generative content at any target α under exchangeability; naive
-   per-tier calibration violates α by up to 2.3×, and an α/M budget restores
-   exactness on both the CoD-Lite and the StableCodec four-rate ladders.
-   The certified policy delivers 0.017 bpp at α = 0.05: 9.7× fewer bits than
-   the MSE codec at half the delivered risk.
-3. **Ships the receiver's missing uncertainty signal**: the sender's 4-bit
-   16×16 direct-error map (132 B/image) localizes DINOv2-defined delivered
-   errors in the tested setting at AUROC 0.986.
-4. **Validates the loss against humans**: a pre-registered three-rater panel
-   judged all 400 delivered pairs at 0.0156 bpp. The panel finds 64.2% of
-   delivered reconstructions content-altered, 3.3× the metric threshold's
-   19.6% (split mean); recalibrated on the panel labels, the certificate
-   holds on the human loss (ships 7.2% at α = 0.05, risk 0.042), while e0's within-metric AUROC of 0.996
-   collapses to 0.52 against human judgment. Protocol, frozen analysis,
-   pseudonymized labels and the judge benchmark: [`study/`](study/).
+Everything below runs from the tables shipped in this repository: no
+checkpoints, no datasets, no GPU.
+
+| what the paper does | where to poke it |
+|---|---|
+| **Measure** the hidden instability: an orbit of K re-encodings exposes the spread behind the single confident decode | [`02_false_certainty_in_pictures`](demo/02_false_certainty_in_pictures.ipynb) |
+| **Certify** deployment: ship only when the conformal threshold keeps semantic harm <= your alpha; 9.7x fewer bits than the MSE codec at half the risk | [`01_certify_your_codec`](demo/01_certify_your_codec.ipynb): the certificate in ~20 lines, template for your own codec |
+| The trap: naive per-tier calibration violates alpha ~2x; an alpha/M budget fixes it | [`04_ladder_alpha_budget`](demo/04_ladder_alpha_budget.ipynb) |
+| **Ship** a 132-byte error map that tells the receiver where not to trust the decode (AUROC 0.986) | [`03_error_map_132_bytes`](demo/03_error_map_132_bytes.ipynb): real serialization round trip |
+| **Validate** against humans: a pre-registered panel finds 64% of delivered images content-altered where the metric flags 20%; the metric's within-metric AUROC 0.996 collapses to 0.52 against human judgment | [`study/`](study/): frozen protocol, labels, judge benchmark |
 
 ### Can any automatic judge replace the human panel?
 
@@ -95,19 +86,6 @@ full table, scripts and raw model outputs in [`study/`](study/)):
 
 The best judge matches the author's agreement with the consensus and still
 misses a fifth of panel-flagged alterations; none reaches a panel member.
-
-## Demo notebooks
-
-Short, self-contained walkthroughs in [`demo/`](demo/). They run from the
-CSV/NPZ tables shipped in this repository; no GPU, checkpoints or datasets
-needed.
-
-| notebook | what it shows |
-|---|---|
-| [`01_certify_your_codec`](demo/01_certify_your_codec.ipynb) | the conformal certificate in ~20 lines, and the template for certifying your own codec |
-| [`02_false_certainty_in_pictures`](demo/02_false_certainty_in_pictures.ipynb) | gallery strips plus the heavy-tail CCDF, recomputed from the per-image tables |
-| [`03_error_map_132_bytes`](demo/03_error_map_132_bytes.ipynb) | the 4-bit direct-error map: maps rendered, serialized to exactly 132 bytes, AUROC before/after |
-| [`04_ladder_alpha_budget`](demo/04_ladder_alpha_budget.ipynb) | why naive per-tier calibration violates alpha ~2x on both codec families, and the alpha/M fix |
 
 ## Repository layout
 
