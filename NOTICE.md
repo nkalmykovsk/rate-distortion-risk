@@ -1,7 +1,7 @@
 # Attributions and data licensing
 
 The MIT LICENSE in this repository covers the harness/analysis **code**.
-The measurement tables (`analysis/`, `runs/`, `legacy/` CSVs and NPZ files)
+The measurement tables (`data/analysis/`, `data/runs/`, `data/legacy/` CSVs and NPZ files)
 are released under **CC BY 4.0**; cite the paper when reusing them.
 
 Everything listed below belongs to its respective owners and is covered by
@@ -17,7 +17,7 @@ neither license above.
   scientific commentary; consult the per-image Flickr license before any
   other reuse.
 
-## Model weights (hashes in analysis/checkpoint_hashes_v4.txt)
+## Model weights (hashes in data/analysis/checkpoint_hashes_v4.txt)
 - CoD-Lite (Jia et al.), StableCodec + ELIC (Zhang et al. / He et al.),
   SD-Turbo (Stability AI, non-commercial license), MS-ILLM (Muckley et al.,
   Meta), mbt2018-mean via CompressAI (InterDigital), DINOv2 and DETR (Meta),
@@ -37,7 +37,7 @@ neither license above.
 | 06_people_reinvented | DIV2K 0425 | DIV2K | academic research use |
 | 07_dish_reinvented | COCO val2017 id 541634 | COCO / Flickr | CC BY 2.0 |
 
-Flickr source URLs and license ids: `analysis/gallery_attribution.csv`
+Flickr source URLs and license ids: `data/analysis/gallery_attribution.csv`
 (author attribution is via the linked source pages). License deeds:
 [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/),
 [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/),
