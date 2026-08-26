@@ -1,23 +1,23 @@
 # False Certainty in Generative Image Compression: Rate-Distortion-Risk and Certified Deployment
 
-Code, measurements, and reproducibility package for the paper (N. I. Kalmykov, A.-H. Phan).
-
 Deterministic generative image codecs (one-step diffusion, GAN) decode a
 single, confident reconstruction. This confidence is unwarranted:
 **imperceptible benign perturbations of the source (sensor noise of 1/255, a
 JPEG-95 resave, ±1 % exposure, a one-pixel shift, a resampling) cross
 quantization boundaries and yield semantically different, equally plausible
 reconstructions.** We call this *false certainty*: the receiver sees zero
-apparent uncertainty while the actual uncertainty is large. The paper measures
-it at the encoder, certifies deployment around it with conformal risk control,
-and ships a 132-byte error map that localizes the damage.
+apparent uncertainty while the actual uncertainty is large. The approach: measure it
+at the encoder, certify deployment with conformal risk control, ship a
+132-byte error map that localizes the damage.
 
-## The problem, on real images
+## Same image, different confident decodes
 
 Each strip: the **input**, the **shipped reconstruction** `C(x)`, and decodes
 of the *same image* under imperceptible perturbations, all deterministic
 outputs of one codec at one rate. The differences are content the codec
-invented.
+invented. Examples: CoD-Lite (one-step diffusion) at 0.0039 bpp; the effect
+replicates in a GAN codec and a second diffusion codec (strips in
+`data/gallery/`, paper E1).
 
 ![scene invention](data/gallery/01_scene_invention_codlite0039.jpg)
 
@@ -25,15 +25,13 @@ invented.
 
 ![text pseudo-glyphs](data/gallery/03_text_pseudoglyphs_codlite0039.jpg)
 
-### Does more bitrate fix it? The image converges; the face does not
+![crowd](data/gallery/04_crowd_dissolves_codlite0039.jpg)
+
+### Progressive refinement with bitrate
 
 ![rate ladder](data/gallery/08_rate_ladder_codlite.jpg)
 
 ![face resynthesis](data/gallery/09_face_resynthesis_codlite.jpg)
-
-![crowd](data/gallery/04_crowd_dissolves_codlite0039.jpg)
-
-![gan dish](data/gallery/07_dish_reinvented_msillm.jpg)
 
 **Determinism is the disguise, not the cure.** Every codec above is
 bit-exactly deterministic: two independent encodes give identical bitstreams
