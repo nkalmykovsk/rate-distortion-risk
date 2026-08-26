@@ -8,9 +8,11 @@ paper itself is under review, so nothing here is tagged as a release yet.
 ### Changed
 
 - All gallery strips restyled for readability: larger panel labels centered
-  over each panel, plus a one-line takeaway caption under every strip saying
-  what changed and where. Image content unchanged. Tighter intro paragraph
-  in the README gallery section.
+  over each panel, plus a self-contained caption under every strip (codec,
+  rate, what changed and where, with the key numbers). Image content
+  unchanged. The README gallery is now a caption-driven flow: per-case
+  headings and body paragraphs removed, the corpus statistics folded into
+  the ladder strip footer. Tighter intro paragraph.
 
 ### Removed
 
