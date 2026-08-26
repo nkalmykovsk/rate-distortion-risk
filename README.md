@@ -12,12 +12,22 @@ apparent uncertainty while the actual uncertainty is large. The paper measures
 it at the encoder, certifies deployment around it with conformal risk control,
 and ships a 132-byte error map that localizes the damage.
 
+![concept: false certainty on one image, and the certificate](data/gallery/00_concept.jpg)
+
+*The paper in one figure: (a) at a fixed rate, imperceptible input changes
+decode to different invented content; (b) more bits make the image converge to
+the original; (c) the face never converges; (d) the conformal certificate
+ships 27.5/30.9/36.0% of images at a measured harm rate of 1.55/4.86/9.98%,
+below the targets α = 2/5/10% (means over the 40 splits of
+`data/analysis/bench_v3_single.csv`). Every panel is a real decode of COCO val
+000000090284; rebuild with `harness/fig_concept.py`.*
+
 ## The problem, on real images
 
-Each strip below: the **input**, the **shipped reconstruction** `C(x)`, and
-reconstructions of the *same image* under imperceptible perturbations. Every
-reconstruction is a fully confident, deterministic output of the same codec at
-the same rate; the differences between them are content the codec invented.
+Each strip: the **input**, the **shipped reconstruction** `C(x)`, and decodes
+of the *same image* under imperceptible perturbations, all deterministic
+outputs of one codec at one rate. The differences are content the codec
+invented.
 
 ### A different scene per re-encode (CoD-Lite, 0.0039 bpp)
 ![scene invention](data/gallery/01_scene_invention_codlite0039.jpg)
@@ -40,8 +50,9 @@ reading is different (paper, E1).
 ### Does more bitrate fix it? The image converges; the face does not
 ![rate ladder](data/gallery/08_rate_ladder_codlite.jpg)
 The same image through all four CoD-Lite rates: the invented banner text
-returns to "adidas" and the delivered semantic error falls
-0.41 -> 0.18 -> 0.045 -> 0.013. Convergence is per-image, not just on
+returns to "adidas" and the sender-side error `e0` falls
+0.41 -> 0.18 -> 0.045 -> 0.013 (values recomputed from the regenerated
+decodes, see the strip footer). Convergence is per-image, not just on
 average: over the whole corpus, 95.2% of the 867 images have strictly
 decreasing e0 across the four rates, and 100% are better at 0.125 bpp than
 at 0.0039 (from `data/runs/codlite_*/measures.csv`).
@@ -166,7 +177,7 @@ study/      the pre-registered human panel: protocol, frozen analysis, labels
 data/       every measurement, described file by file in data/README.md
   analysis/   derived tables, one group per experiment
   runs/       per-codec measures/manifest/postdec tables (867 images each)
-  gallery/    the strips above + candidates.csv (S_max and e0 per pick)
+  gallery/    the concept figure + the strips above + candidates.csv
   legacy/     superseded tables, kept so older numbers stay checkable
   logs/       successful end-to-end run logs
 ```
