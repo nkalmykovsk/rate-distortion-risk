@@ -66,7 +66,7 @@ Summary table: [`task_orbit_summary.csv`](data/analysis/task_orbit_summary.csv);
 | The trap: naive per-tier calibration violates alpha ~2x; an alpha/M budget fixes it | [`04_ladder_alpha_budget`](demo/04_ladder_alpha_budget.ipynb) |
 | **Validate** against humans: a pre-registered panel finds 64% content-altered where the metric flags 20%; the metric's AUROC 0.996 collapses to 0.52 vs human judgment | [`study/`](study/): frozen protocol, labels, judge benchmark |
 
-### No automatic judge replaces the human panel
+### Automatic judges come close, but none matches a panel member
 
 We benchmarked 21 judges against the panel consensus (post-lock exploratory;
 full table, scripts and raw model outputs in [`study/`](study/)). **AUROC**:
@@ -89,11 +89,12 @@ outputs a score, not a verdict).
 | first author (reliability labels) | - | 0.32 |
 | panel raters, each vs consensus | - | 0.51-0.69 |
 
-Reading the table: the best judge agrees with the panel less than any panel
-member does (0.42 vs 0.51-0.69) and misses a fifth of panel-flagged
-alterations. Reasoning lifts Qwen3.8-27B from 0.17 to 0.27, but the
-capability tier dominates. The paper's own score and metric sit at chance
-level: that is why the human study was necessary.
+Reading the table: the strongest judge already agrees with the consensus
+better than the first author does (0.42 vs 0.32) but stays below every panel
+member (0.51-0.69), and the paper's own score and metric sit at chance,
+which is what made the human study necessary. Frontier judges look like a
+promising route to cheaper human-aligned labels; for now, calibrating on
+human harm still takes humans.
 
 ## Repository layout
 
