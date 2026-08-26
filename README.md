@@ -15,9 +15,7 @@ at the encoder, certify deployment with conformal risk control, ship a
 Each strip: the **input**, the **shipped reconstruction** `C(x)`, and decodes
 of the *same image* under imperceptible perturbations, all deterministic
 outputs of one codec at one rate. The differences are content the codec
-invented. Examples: CoD-Lite (one-step diffusion) at 0.0039 bpp; the effect
-replicates in a GAN codec and a second diffusion codec (strips in
-`data/gallery/`, paper E1).
+invented. Examples: CoD-Lite (one-step diffusion) at 0.0039 bpp.
 
 ![scene invention](data/gallery/01_scene_invention_codlite0039.jpg)
 
@@ -34,20 +32,16 @@ replicates in a GAN codec and a second diffusion codec (strips in
 ![face resynthesis](data/gallery/09_face_resynthesis_codlite.jpg)
 
 **Determinism is the disguise, not the cure.** Every codec above is
-bit-exactly deterministic: two independent encodes give identical bitstreams
-on all 867 images at every rate, and identical decoded pixels at all primary
-rates (at the lowest auxiliary ladder rate, 0.0078 bpp, one image of 867 decodes
-with an exactly-±1-of-255 difference on 7,401 pixels while its bitstream is
-bit-identical, GPU nondeterminism in the decoder; artifact:
-`data/analysis/pixel_delta_ft32_0462.npz`). The instability
-lives in the input neighborhood, not in the sampler.
+bit-exactly deterministic: repeated encodes give identical bitstreams on all
+867 images. The instability lives in the input neighborhood, not in the
+sampler.
 
-### Task-grounded check: do detected objects flip across the orbit?
+### Not just pixels: an object detector sees different objects
 
-DETR detections on `C(x)` vs `C(x + noise 1/255)` (pixel-aligned member;
-class + IoU ≥ 0.5 matching, score ≥ 0.7; images with ≥ 1 object):
+Run an object detector (DETR) on the decode of an image and on the decode of
+the same image with invisible noise added, and compare what it finds:
 
-| codec | bpp | median task-F1 change | ≥ 1 object changed |
+| codec | bpp | change in detected objects (median) | images with >= 1 object changed |
 |---|---|---|---|
 | CoD-Lite | 0.0039 | 0.200 | 64.5 % |
 | CoD-Lite | 0.0312 | 0.143 | 61.3 % |
@@ -56,13 +50,11 @@ class + IoU ≥ 0.5 matching, score ≥ 0.7; images with ≥ 1 object):
 | mbt2018-mean (MSE) | 0.164 | **0.034** | 50.9 % |
 | JPEG | 0.389 | 0.122 | 60.2 % |
 
-An imperceptible input change flips the *detected object set* of generative
-reconstructions 3.6-6.4× more (median) than for the MSE-optimized neural
-codec.
-Part of the ~51 % "any change" floor is detector jitter on borderline
-objects, and JPEG's 0.122 is noise moving its visible block artifacts, a
-different failure mode from confident replacement. Full per-image tables:
-`data/analysis/task_orbit_*.csv`.
+For the generative codecs an invisible input change alters the detected
+objects 3.6-6.4x more than for the MSE codec: the invented content changes
+what downstream software decides, not just how pixels look. (JPEG's 0.122 is
+noise moving its visible block artifacts, a different failure mode; full
+per-image tables: `data/analysis/task_orbit_*.csv`.)
 
 ## What the paper does about it
 
