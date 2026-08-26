@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Round-4 (b): manifest v3 for StableCodec with real Hamming/determinism.
+"""Manifest v3 for StableCodec with real Hamming/determinism.
 
 Run AFTER the true gen2 pass (codec applied to recon_original, pilot
 semantics). Copies recon_gen2 into runs/, rebuilds manifest with:

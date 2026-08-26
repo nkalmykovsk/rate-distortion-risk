@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Round-4/6 (d): REAL 4-bit quantization (serialized blob round trip) of the direct-error map (E6 claim).
+"""Real 4-bit quantization (serialized blob round trip) of the direct-error map (E6 claim).
 
 Protocol identical to fc_spatial3: target = top-decile DINO patches of the
 delivered error d(x, PJ90(C(x))), 16x16 token grid, both CoD-Lite tiers.

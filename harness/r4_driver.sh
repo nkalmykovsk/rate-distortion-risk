@@ -1,5 +1,5 @@
 #!/bin/bash
-# Round-4 internal-review-fix driver: sequential recomputes on GPU3.
+# Driver: sequential recomputes on GPU3.
 set -u
 FP=/app/fc-pilot
 SC=$FP/repos/StableCodec

@@ -1,5 +1,5 @@
 #!/bin/bash
-# StableCodec canonical driver v3 (round-6): rate-parametrized, correct
+# StableCodec canonical driver v3: rate-parametrized, correct
 # stage order, single clean end-to-end log.
 #
 # Usage: sc_driver_v3.sh <ckpt-tag> [dir-tag]

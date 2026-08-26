@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Round-5: tiered alpha/M ladder bench on the 4-rate StableCodec family.
+"""Tiered alpha/M ladder bench on the 4-rate StableCodec family.
 
 Exact fc_routing_bench3 protocol: SEED 20260813, R=40, 216/325/326 splits,
 tau = design p95 of MSE rp_pj90, loss = 1{rp_pj90 > tau}, score = e0,

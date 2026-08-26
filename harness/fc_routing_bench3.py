@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bench v3: consistent post-decoder loss, valid LTT, per-split fixed
-baselines, cross-pipeline transfer (round-2 internal-review fixes).
+baselines, cross-pipeline transfer.
 
 Delivered object = P(C(x)); shipped bitstream is that of x (consistent with
 Algorithm 1). Primary received condition P = post-decoder JPEG-90 (rp_pj90).
@@ -188,15 +188,24 @@ def main():
                        ("v3_transfer", transfer_rows)):
         pd.DataFrame(rows).to_csv(AN / f"bench_{name}.csv", index=False)
 
-    print("== single-tier (e0) =="); print(pd.DataFrame(single_rows).groupby("alpha").mean(numeric_only=True).drop(columns="rep").round(4))
-    print("== tiered =="); print(pd.DataFrame(tiered_rows).groupby(["mode", "alpha"]).mean(numeric_only=True).drop(columns="rep").round(4))
+    print("== single-tier (e0) ==")
+    print(pd.DataFrame(single_rows).groupby("alpha").mean(numeric_only=True)
+          .drop(columns="rep").round(4))
+    print("== tiered ==")
+    print(pd.DataFrame(tiered_rows).groupby(["mode", "alpha"])
+          .mean(numeric_only=True).drop(columns="rep").round(4))
     t = pd.DataFrame(tiered_rows)
     for a in alphas:
         exc = ((t[(t["mode"] == "budget") & (t.alpha == a)].total > a).sum())
         print(f"budget alpha={a}: reps exceeding = {exc}/40")
-    print("== fixed (per-split) =="); print(pd.DataFrame(fixed_rows).groupby("tier").mean(numeric_only=True).drop(columns="rep").round(4))
-    print("== LTT (alpha_c=0.1, delta=0.1) =="); print(pd.DataFrame(ltt_rows).mean(numeric_only=True).round(4))
-    print("== transfer (budget policy) =="); print(pd.DataFrame(transfer_rows).groupby(["pipe", "alpha"]).mean(numeric_only=True).drop(columns="rep").round(4))
+    print("== fixed (per-split) ==")
+    print(pd.DataFrame(fixed_rows).groupby("tier").mean(numeric_only=True)
+          .drop(columns="rep").round(4))
+    print("== LTT (alpha_c=0.1, delta=0.1) ==")
+    print(pd.DataFrame(ltt_rows).mean(numeric_only=True).round(4))
+    print("== transfer (budget policy) ==")
+    print(pd.DataFrame(transfer_rows).groupby(["pipe", "alpha"])
+          .mean(numeric_only=True).drop(columns="rep").round(4))
 
 
 if __name__ == "__main__":

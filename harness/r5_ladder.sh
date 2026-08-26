@@ -1,5 +1,5 @@
 #!/bin/bash
-# Round-5: full StableCodec ladder: three more rates (ft32/ft16/ft8),
+# Full StableCodec ladder: three more rates (ft32/ft16/ft8),
 # each with 10 folders (orbit + holdout + det2 + gen2), measure, postdec;
 # then the tiered ladder bench.
 set -u

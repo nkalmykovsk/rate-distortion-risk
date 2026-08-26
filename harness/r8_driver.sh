@@ -1,5 +1,5 @@
 #!/bin/bash
-# Round-8 driver: hashes v3-fix -> e2 postdec CSV -> COCO licenses ->
+# Driver: hashes v3-fix -> e2 postdec CSV -> COCO licenses ->
 # clean integration rerun with the HARDENED driver (fresh tag ft8it2).
 set -u
 FP=/app/fc-pilot

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Round-7: reproducible artifact for the single ft32 pixel-determinism
+"""Reproducible artifact for the single ft32 pixel-determinism
 exception. Finds the non-identical decode pair(s), quantifies the delta,
 and stores the full sparse difference so the claim is auditable offline.
 """

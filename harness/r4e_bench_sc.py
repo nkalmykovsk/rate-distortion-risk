@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Round-4 (e): single-tier CRC routing + pipeline transfer for StableCodec.
+"""Single-tier CRC routing + pipeline transfer for StableCodec.
 
 Mirrors fc_routing_bench3 exactly: SEED 20260813, R=40, splits 216/325/326,
 tau = design-split p95 of the MSE codec's rp_pj90, loss = 1{rp_pj90 > tau},

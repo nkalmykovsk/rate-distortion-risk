@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Round-4 (g): POST-DECODER fragility rfrag = d(C(x), PJ90(C(x))).
+"""Post-decoder fragility rfrag = d(C(x), PJ90(C(x))).
 
 Global DINOv2 embedding distance (same Dino class as measures). Codecs:
 codlite 0039/0312 + stablecodec. Reports AUROC of S_max / e0 predicting the
