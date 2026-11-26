@@ -1,0 +1,588 @@
+{
+  "spec": "msillm:1",
+  "params": 181481103,
+  "encode": {
+    "flops": 51298959360,
+    "breakdown": {
+      "aten::convolution": 51298959360
+    },
+    "observed_ops": {
+      "aten::lift_fresh": 2,
+      "aten::permute": 1,
+      "aten::unsqueeze": 1,
+      "aten::_to_copy": 71,
+      "aten::convolution": 15,
+      "aten::mean": 5,
+      "aten::var": 5,
+      "aten::sub": 5,
+      "aten::add": 10,
+      "aten::rsqrt": 5,
+      "aten::mul": 10,
+      "aten::relu": 5,
+      "aten::relu_": 6,
+      "aten::arange": 2,
+      "aten::view": 16,
+      "aten::repeat": 2,
+      "aten::slice": 7,
+      "aten::detach": 4,
+      "aten::expand": 2,
+      "aten::clone": 2,
+      "aten::sub_": 65,
+      "aten::round": 2,
+      "aten::select": 7,
+      "aten::new_empty": 1,
+      "aten::copy_": 1,
+      "aten::add_": 1,
+      "aten::maximum": 1,
+      "aten::new_full": 1,
+      "aten::unbind": 1,
+      "aten::le": 63
+    }
+  },
+  "decode": {
+    "flops": 354127708160,
+    "breakdown": {
+      "aten::convolution": 354127708160
+    },
+    "observed_ops": {
+      "aten::arange": 1,
+      "aten::view": 10,
+      "aten::_to_copy": 70,
+      "aten::repeat": 1,
+      "aten::slice": 6,
+      "aten::detach": 4,
+      "aten::expand": 1,
+      "aten::new_empty": 2,
+      "aten::select": 7,
+      "aten::lift_fresh": 2,
+      "aten::copy_": 2,
+      "aten::add_": 2,
+      "aten::convolution": 30,
+      "aten::relu_": 4,
+      "aten::maximum": 1,
+      "aten::new_full": 1,
+      "aten::unbind": 1,
+      "aten::le": 63,
+      "aten::sub_": 63,
+      "aten::mean": 24,
+      "aten::var": 24,
+      "aten::sub": 24,
+      "aten::add": 58,
+      "aten::rsqrt": 24,
+      "aten::mul": 49,
+      "aten::relu": 13,
+      "aten::clamp": 2,
+      "aten::round": 1,
+      "aten::permute": 1
+    }
+  },
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "gpu": "NVIDIA H100 PCIe",
+  "rows": [
+    {
+      "image": "kodim11",
+      "rep": 0,
+      "enc_ms": 61.978387,
+      "dec_ms": 65.54349,
+      "payload_bytes": 1424
+    },
+    {
+      "image": "kodim22",
+      "rep": 0,
+      "enc_ms": 61.835615,
+      "dec_ms": 62.789348,
+      "payload_bytes": 1248
+    },
+    {
+      "image": "kodim14",
+      "rep": 0,
+      "enc_ms": 61.65443,
+      "dec_ms": 63.354394,
+      "payload_bytes": 1824
+    },
+    {
+      "image": "kodim01",
+      "rep": 0,
+      "enc_ms": 61.776576,
+      "dec_ms": 66.232514,
+      "payload_bytes": 1644
+    },
+    {
+      "image": "kodim10",
+      "rep": 0,
+      "enc_ms": 61.962982,
+      "dec_ms": 63.868132,
+      "payload_bytes": 1324
+    },
+    {
+      "image": "kodim09",
+      "rep": 0,
+      "enc_ms": 61.754123,
+      "dec_ms": 63.29726,
+      "payload_bytes": 1344
+    },
+    {
+      "image": "kodim03",
+      "rep": 0,
+      "enc_ms": 62.162917,
+      "dec_ms": 64.021097,
+      "payload_bytes": 984
+    },
+    {
+      "image": "kodim24",
+      "rep": 0,
+      "enc_ms": 61.871618,
+      "dec_ms": 63.398842,
+      "payload_bytes": 1576
+    },
+    {
+      "image": "kodim13",
+      "rep": 0,
+      "enc_ms": 62.067255,
+      "dec_ms": 63.132784,
+      "payload_bytes": 1856
+    },
+    {
+      "image": "kodim06",
+      "rep": 0,
+      "enc_ms": 61.475997,
+      "dec_ms": 63.806182,
+      "payload_bytes": 1172
+    },
+    {
+      "image": "kodim04",
+      "rep": 0,
+      "enc_ms": 62.472535,
+      "dec_ms": 63.701923,
+      "payload_bytes": 1184
+    },
+    {
+      "image": "kodim21",
+      "rep": 0,
+      "enc_ms": 62.441332,
+      "dec_ms": 63.9679,
+      "payload_bytes": 1372
+    },
+    {
+      "image": "kodim16",
+      "rep": 0,
+      "enc_ms": 61.580202,
+      "dec_ms": 63.476917,
+      "payload_bytes": 936
+    },
+    {
+      "image": "kodim05",
+      "rep": 0,
+      "enc_ms": 61.909561,
+      "dec_ms": 63.112783,
+      "payload_bytes": 2516
+    },
+    {
+      "image": "kodim20",
+      "rep": 0,
+      "enc_ms": 61.546783,
+      "dec_ms": 63.794923,
+      "payload_bytes": 1024
+    },
+    {
+      "image": "kodim08",
+      "rep": 0,
+      "enc_ms": 61.80284,
+      "dec_ms": 63.176583,
+      "payload_bytes": 2668
+    },
+    {
+      "image": "kodim23",
+      "rep": 0,
+      "enc_ms": 61.923311,
+      "dec_ms": 63.678819,
+      "payload_bytes": 1244
+    },
+    {
+      "image": "kodim17",
+      "rep": 0,
+      "enc_ms": 61.636543,
+      "dec_ms": 63.228939,
+      "payload_bytes": 1332
+    },
+    {
+      "image": "kodim02",
+      "rep": 0,
+      "enc_ms": 61.532454,
+      "dec_ms": 63.006559,
+      "payload_bytes": 1024
+    },
+    {
+      "image": "kodim15",
+      "rep": 0,
+      "enc_ms": 61.626144,
+      "dec_ms": 63.100547,
+      "payload_bytes": 1196
+    },
+    {
+      "image": "kodim12",
+      "rep": 0,
+      "enc_ms": 61.904451,
+      "dec_ms": 63.494439,
+      "payload_bytes": 988
+    },
+    {
+      "image": "kodim18",
+      "rep": 0,
+      "enc_ms": 66.935543,
+      "dec_ms": 68.101331,
+      "payload_bytes": 1484
+    },
+    {
+      "image": "kodim07",
+      "rep": 0,
+      "enc_ms": 62.70892,
+      "dec_ms": 63.05063,
+      "payload_bytes": 1568
+    },
+    {
+      "image": "kodim19",
+      "rep": 0,
+      "enc_ms": 61.189548,
+      "dec_ms": 63.418215,
+      "payload_bytes": 1628
+    },
+    {
+      "image": "kodim24",
+      "rep": 1,
+      "enc_ms": 62.466685,
+      "dec_ms": 62.792341,
+      "payload_bytes": 1576
+    },
+    {
+      "image": "kodim11",
+      "rep": 1,
+      "enc_ms": 61.659501,
+      "dec_ms": 63.666926,
+      "payload_bytes": 1424
+    },
+    {
+      "image": "kodim08",
+      "rep": 1,
+      "enc_ms": 61.323529,
+      "dec_ms": 63.53223,
+      "payload_bytes": 2668
+    },
+    {
+      "image": "kodim02",
+      "rep": 1,
+      "enc_ms": 61.882388,
+      "dec_ms": 63.378066,
+      "payload_bytes": 1024
+    },
+    {
+      "image": "kodim14",
+      "rep": 1,
+      "enc_ms": 64.050529,
+      "dec_ms": 65.243555,
+      "payload_bytes": 1824
+    },
+    {
+      "image": "kodim04",
+      "rep": 1,
+      "enc_ms": 61.377911,
+      "dec_ms": 62.829525,
+      "payload_bytes": 1184
+    },
+    {
+      "image": "kodim19",
+      "rep": 1,
+      "enc_ms": 68.582056,
+      "dec_ms": 64.690614,
+      "payload_bytes": 1628
+    },
+    {
+      "image": "kodim03",
+      "rep": 1,
+      "enc_ms": 62.820797,
+      "dec_ms": 63.28366,
+      "payload_bytes": 984
+    },
+    {
+      "image": "kodim21",
+      "rep": 1,
+      "enc_ms": 60.677157,
+      "dec_ms": 62.904088,
+      "payload_bytes": 1372
+    },
+    {
+      "image": "kodim09",
+      "rep": 1,
+      "enc_ms": 61.086113,
+      "dec_ms": 63.549025,
+      "payload_bytes": 1344
+    },
+    {
+      "image": "kodim01",
+      "rep": 1,
+      "enc_ms": 61.459612,
+      "dec_ms": 62.988708,
+      "payload_bytes": 1644
+    },
+    {
+      "image": "kodim17",
+      "rep": 1,
+      "enc_ms": 61.537485,
+      "dec_ms": 63.312875,
+      "payload_bytes": 1332
+    },
+    {
+      "image": "kodim15",
+      "rep": 1,
+      "enc_ms": 61.810736,
+      "dec_ms": 64.305026,
+      "payload_bytes": 1196
+    },
+    {
+      "image": "kodim07",
+      "rep": 1,
+      "enc_ms": 61.672868,
+      "dec_ms": 63.637631,
+      "payload_bytes": 1568
+    },
+    {
+      "image": "kodim16",
+      "rep": 1,
+      "enc_ms": 61.129277,
+      "dec_ms": 63.44251,
+      "payload_bytes": 936
+    },
+    {
+      "image": "kodim10",
+      "rep": 1,
+      "enc_ms": 61.558216,
+      "dec_ms": 63.176109,
+      "payload_bytes": 1324
+    },
+    {
+      "image": "kodim13",
+      "rep": 1,
+      "enc_ms": 62.039494,
+      "dec_ms": 63.818569,
+      "payload_bytes": 1856
+    },
+    {
+      "image": "kodim23",
+      "rep": 1,
+      "enc_ms": 61.816271,
+      "dec_ms": 63.434355,
+      "payload_bytes": 1244
+    },
+    {
+      "image": "kodim18",
+      "rep": 1,
+      "enc_ms": 61.128451,
+      "dec_ms": 63.661255,
+      "payload_bytes": 1484
+    },
+    {
+      "image": "kodim06",
+      "rep": 1,
+      "enc_ms": 62.408523,
+      "dec_ms": 62.965234,
+      "payload_bytes": 1172
+    },
+    {
+      "image": "kodim12",
+      "rep": 1,
+      "enc_ms": 62.166861,
+      "dec_ms": 62.9194,
+      "payload_bytes": 988
+    },
+    {
+      "image": "kodim20",
+      "rep": 1,
+      "enc_ms": 61.962821,
+      "dec_ms": 63.318006,
+      "payload_bytes": 1024
+    },
+    {
+      "image": "kodim22",
+      "rep": 1,
+      "enc_ms": 61.708947,
+      "dec_ms": 63.241601,
+      "payload_bytes": 1248
+    },
+    {
+      "image": "kodim05",
+      "rep": 1,
+      "enc_ms": 61.45076,
+      "dec_ms": 63.075191,
+      "payload_bytes": 2516
+    },
+    {
+      "image": "kodim05",
+      "rep": 2,
+      "enc_ms": 61.190508,
+      "dec_ms": 62.826991,
+      "payload_bytes": 2516
+    },
+    {
+      "image": "kodim09",
+      "rep": 2,
+      "enc_ms": 61.569221,
+      "dec_ms": 63.426195,
+      "payload_bytes": 1344
+    },
+    {
+      "image": "kodim10",
+      "rep": 2,
+      "enc_ms": 63.239459,
+      "dec_ms": 63.287173,
+      "payload_bytes": 1324
+    },
+    {
+      "image": "kodim06",
+      "rep": 2,
+      "enc_ms": 61.482425,
+      "dec_ms": 63.316473,
+      "payload_bytes": 1172
+    },
+    {
+      "image": "kodim22",
+      "rep": 2,
+      "enc_ms": 61.595901,
+      "dec_ms": 63.150845,
+      "payload_bytes": 1248
+    },
+    {
+      "image": "kodim17",
+      "rep": 2,
+      "enc_ms": 61.434596,
+      "dec_ms": 63.666655,
+      "payload_bytes": 1332
+    },
+    {
+      "image": "kodim12",
+      "rep": 2,
+      "enc_ms": 61.449083,
+      "dec_ms": 63.360204,
+      "payload_bytes": 988
+    },
+    {
+      "image": "kodim01",
+      "rep": 2,
+      "enc_ms": 61.902453,
+      "dec_ms": 63.664207,
+      "payload_bytes": 1644
+    },
+    {
+      "image": "kodim19",
+      "rep": 2,
+      "enc_ms": 61.426931,
+      "dec_ms": 63.09372,
+      "payload_bytes": 1628
+    },
+    {
+      "image": "kodim21",
+      "rep": 2,
+      "enc_ms": 61.553018,
+      "dec_ms": 63.180982,
+      "payload_bytes": 1372
+    },
+    {
+      "image": "kodim18",
+      "rep": 2,
+      "enc_ms": 61.254977,
+      "dec_ms": 62.835804,
+      "payload_bytes": 1484
+    },
+    {
+      "image": "kodim08",
+      "rep": 2,
+      "enc_ms": 61.656281,
+      "dec_ms": 63.462209,
+      "payload_bytes": 2668
+    },
+    {
+      "image": "kodim02",
+      "rep": 2,
+      "enc_ms": 61.534076,
+      "dec_ms": 64.856105,
+      "payload_bytes": 1024
+    },
+    {
+      "image": "kodim16",
+      "rep": 2,
+      "enc_ms": 61.810012,
+      "dec_ms": 64.163579,
+      "payload_bytes": 936
+    },
+    {
+      "image": "kodim14",
+      "rep": 2,
+      "enc_ms": 67.323186,
+      "dec_ms": 63.51553,
+      "payload_bytes": 1824
+    },
+    {
+      "image": "kodim11",
+      "rep": 2,
+      "enc_ms": 61.539775,
+      "dec_ms": 62.737052,
+      "payload_bytes": 1424
+    },
+    {
+      "image": "kodim24",
+      "rep": 2,
+      "enc_ms": 61.207938,
+      "dec_ms": 63.191445,
+      "payload_bytes": 1576
+    },
+    {
+      "image": "kodim13",
+      "rep": 2,
+      "enc_ms": 61.583411,
+      "dec_ms": 63.086641,
+      "payload_bytes": 1856
+    },
+    {
+      "image": "kodim04",
+      "rep": 2,
+      "enc_ms": 61.851709,
+      "dec_ms": 63.833058,
+      "payload_bytes": 1184
+    },
+    {
+      "image": "kodim20",
+      "rep": 2,
+      "enc_ms": 61.19515,
+      "dec_ms": 63.018824,
+      "payload_bytes": 1024
+    },
+    {
+      "image": "kodim03",
+      "rep": 2,
+      "enc_ms": 62.428159,
+      "dec_ms": 62.968931,
+      "payload_bytes": 984
+    },
+    {
+      "image": "kodim07",
+      "rep": 2,
+      "enc_ms": 61.783171,
+      "dec_ms": 63.430466,
+      "payload_bytes": 1568
+    },
+    {
+      "image": "kodim15",
+      "rep": 2,
+      "enc_ms": 61.433469,
+      "dec_ms": 63.494191,
+      "payload_bytes": 1196
+    },
+    {
+      "image": "kodim23",
+      "rep": 2,
+      "enc_ms": 61.172261,
+      "dec_ms": 63.210769,
+      "payload_bytes": 1244
+    }
+  ]
+}

@@ -118,6 +118,8 @@ We timed 24 images center-fit to 512 × 512 at batch size one on an NVIDIA H100 
 
 Parameter counts include frozen weights in each loaded model. GFLOPs count convolutions, matrix products and attention, using two FLOPs per multiply–accumulate. Integer entropy coding and elementwise operations are excluded from the FLOP count.
 
+The [codec measurements](data/analysis/kodak_timings/codecs.csv) also report median and 95th-percentile latency.
+
 ### Sender overhead
 
 The four-tier policies used the first split’s calibration thresholds at α = 0.05. The baseline encodes each image once at the tier the router would select. All three modes produced identical transmitted bytes for each image. The routing score reuses the source DINOv2 embedding across tiers. After a generative tier is accepted, the optional orbit processes six perturbed inputs sequentially. Increments are relative to the preceding row for the same codec.
@@ -132,6 +134,8 @@ The four-tier policies used the first split’s calibration thresholds at α = 0
 | StableCodec | Routing + orbit | 1322.11 | +1111.09 | 34325.8 | +28866.9 |
 
 One DINOv2-B/14 embedding at 224 × 224 uses 86.58 M parameters and 46.32 GFLOPs and took 6.80–7.08 ms. The orbit reuses the same weights. Sender GFLOPs sum the profiled operations for the tiers actually visited by each image. The mean number of attempted tiers for CoD-Lite and StableCodec was 1.46 and 1.13 on Kodak-24, respectively, versus 1.92 and 1.45 across the paper’s 40 test splits. Routing time depends on how often images escalate.
+
+The [sender measurements](data/analysis/kodak_timings/sender.csv) and [per-image timing records and operation counts](data/analysis/kodak_timings/raw) are included. To regenerate both CSVs, run `python3 harness/kodak_timing_tables.py` from the repository root.
 
 ## Repository layout
 
