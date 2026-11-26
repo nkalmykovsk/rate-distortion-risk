@@ -96,6 +96,43 @@ which is what made the human study necessary. Frontier judges look like a
 promising route to cheaper human-aligned labels; for now, calibrating on
 human harm still takes humans.
 
+## Computational cost on Kodak-24
+
+We timed 24 images center-fit to 512 × 512 at batch size one on an NVIDIA H100 PCIe. Each reported time is the mean of three passes after warm-up (72 timings per configuration). JPEG ran on the same host's Intel Xeon Gold 6442Y CPU. Encode and decode times include real bitstream processing, image conversion and transfers, with CUDA synchronization at both boundaries. Inputs and outputs were in memory.
+
+| Codec | Setting | Parameters (M) | Encode (GFLOPs) | Decode (GFLOPs) | Encode (ms) | Decode (ms) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| CoD-Lite | 0.0039 bpp | 83.37 | 138.1 | 98.6 | 6.76 | 19.41 |
+| CoD-Lite | 0.0156 bpp | 80.12 | 177.0 | 112.9 | 7.08 | 19.24 |
+| CoD-Lite | 0.0312 bpp | 80.15 | 177.0 | 112.9 | 7.16 | 19.18 |
+| CoD-Lite | 0.1250 bpp | 79.56 | 342.3 | 181.5 | 8.98 | 19.64 |
+| StableCodec | ft32 | 1065.81 | 1359.3 | 3405.5 | 60.10 | 114.41 |
+| StableCodec | ft16 | 1065.81 | 1359.3 | 3405.5 | 60.83 | 116.22 |
+| StableCodec | ft8 | 1065.81 | 1359.3 | 3405.5 | 60.21 | 114.73 |
+| StableCodec | ft4 | 1065.81 | 1359.3 | 3405.5 | 60.23 | 114.80 |
+| MS-ILLM | q1 | 181.48 | 51.3 | 354.1 | 62.00 | 63.55 |
+| mbt2018-mean | q1 | 7.03 | 25.7 | 24.9 | 19.71 | 24.13 |
+| mbt2018-mean | q3 | 7.03 | 25.7 | 24.9 | 20.10 | 25.14 |
+| JPEG (CPU) | q10 | 0 | — | — | 0.59 | 0.69 |
+| JPEG (CPU) | q30 | 0 | — | — | 0.70 | 0.95 |
+
+Parameter counts include frozen weights in each loaded model. GFLOPs count convolutions, matrix products and attention, using two FLOPs per multiply–accumulate. Integer entropy coding and elementwise operations are excluded from the FLOP count.
+
+### Sender overhead
+
+The four-tier policies used the first split’s calibration thresholds at α = 0.05. The baseline encodes each image once at the tier the router would select. All three modes produced identical transmitted bytes for each image. The routing score reuses the source DINOv2 embedding across tiers. After a generative tier is accepted, the optional orbit processes six perturbed inputs sequentially. Increments are relative to the preceding row for the same codec.
+
+| Codec | Sender mode | Time (ms) | Added time (ms) | GFLOPs | Added GFLOPs |
+| --- | --- | ---: | ---: | ---: | ---: |
+| CoD-Lite | Selected tier known | 6.87 | — | 155.9 | — |
+| CoD-Lite | Routing | 54.96 | +48.09 | 483.4 | +327.5 |
+| CoD-Lite | Routing + orbit | 276.90 | +221.94 | 2327.8 | +1844.3 |
+| StableCodec | Selected tier known | 60.10 | — | 1359.3 | — |
+| StableCodec | Routing | 211.02 | +150.92 | 5458.9 | +4099.6 |
+| StableCodec | Routing + orbit | 1322.11 | +1111.09 | 34325.8 | +28866.9 |
+
+One DINOv2-B/14 embedding at 224 × 224 uses 86.58 M parameters and 46.32 GFLOPs and took 6.80–7.08 ms. The orbit reuses the same weights. Sender GFLOPs sum the profiled operations for the tiers actually visited by each image. The mean number of attempted tiers for CoD-Lite and StableCodec was 1.46 and 1.13 on Kodak-24, respectively, versus 1.92 and 1.45 across the paper’s 40 test splits. Routing time depends on how often images escalate.
+
 ## Repository layout
 
 ```
