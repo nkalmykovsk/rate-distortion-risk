@@ -53,7 +53,8 @@ def crc_lambda(losses, scores, alpha):
     s, l = scores[order], losses[order]
     csum = np.cumsum(l)
     n = len(s)
-    ok = (csum + 1) / (n + 1) <= alpha
+    last = np.searchsorted(s, s, side="right") - 1
+    ok = (csum[last] + 1) / (n + 1) <= alpha
     if not ok.any():
         return -np.inf
     return float(s[np.max(np.nonzero(ok)[0])])
