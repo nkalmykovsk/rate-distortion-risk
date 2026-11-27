@@ -68,8 +68,8 @@ Summary table: [`task_orbit_summary.csv`](data/analysis/task_orbit_summary.csv);
 
 ### Automatic judges come close, but none matches a panel member
 
-We benchmarked 21 judges against the panel consensus (post-lock exploratory;
-full table, scripts and raw model outputs in [`study/`](study/)). **AUROC**:
+The original post-lock benchmark compared 21 judges with the panel consensus.
+The full table, scripts and raw outputs for that benchmark are in [`study/`](study/). **AUROC**:
 probability the judge scores a panel-flagged pair above a clean one (0.5 =
 coin flip, 1 = perfect). **kappa**: agreement with the panel's harmful /
 harmless verdict beyond chance (0 = chance, 1 = perfect; "-" means the judge
@@ -95,6 +95,35 @@ member (0.51-0.69), and the paper's own score and metric sit at chance,
 which is what made the human study necessary. Frontier judges look like a
 promising route to cheaper human-aligned labels; for now, calibrating on
 human harm still takes humans.
+
+#### Follow-up comparison of GPT judges
+
+All three models evaluated the same 400 original–reconstruction pairs with the
+same prompt and high reasoning effort. AUROC measures how well the model's 0–3
+score ranks panel-judged alterations above preserved pairs. Cohen's κ measures
+agreement with the panel after grouping scores 0–1 as preserved and 2–3 as altered.
+The panel judged 257 of the 400 pairs altered.
+
+| Model | AUROC | Cohen's κ | Pairs judged altered |
+| --- | ---: | ---: | ---: |
+| GPT-5.6 Sol | 0.710 | 0.419 | 256/400 |
+| GPT-6.2 Astra | 0.639 | 0.322 | 343/400 |
+| GPT-6.2 Sol | 0.566 | 0.161 | 375/400 |
+
+Differences below are the first model's value minus the second's. Brackets give
+95% percentile intervals from 100,000 paired bootstrap samples of the 400 images
+(seed 48612). Each sampled image retains its panel verdict and model scores.
+
+| First model − second model | Δ AUROC [95% CI] | Δ κ [95% CI] |
+| --- | ---: | ---: |
+| GPT-6.2 Sol − GPT-5.6 Sol | −0.145 [−0.193, −0.096] | −0.258 [−0.358, −0.155] |
+| GPT-6.2 Astra − GPT-5.6 Sol | −0.071 [−0.119, −0.022] | −0.097 [−0.198, +0.007] |
+| GPT-6.2 Astra − GPT-6.2 Sol | +0.074 [+0.039, +0.110] | +0.161 [+0.082, +0.241] |
+
+With this prompt, GPT-5.6 Sol had the highest AUROC. Both 6.2 models called
+more pairs altered than the panel did. Of the 143 pairs the panel judged
+preserved, GPT-5.6 Sol flagged 53, GPT-6.2 Astra flagged 97, and GPT-6.2 Sol
+flagged 122.
 
 ## Computational cost on Kodak-24
 
