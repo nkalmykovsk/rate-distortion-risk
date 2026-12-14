@@ -182,4 +182,4 @@ data/       every measurement, file-by-file manifest in data/README.md
 
 ## Citation
 
-Paper under review; citation will appear here.
+N. I. Kalmykov and A.-H. Phan, “False Certainty in Generative Image Compression: Rate-Distortion-Risk and Certified Deployment,” *IEEE Signal Processing Letters*, accepted for publication on December 14, 2026.
