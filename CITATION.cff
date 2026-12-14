@@ -2,12 +2,10 @@ cff-version: 1.2.0
 message: "If you use this code, these measurements or the human panel labels, please cite the paper below."
 title: "False Certainty in Generative Image Compression: Rate-Distortion-Risk and Certified Deployment"
 abstract: >-
-  Deterministic generative image codecs decode a single, confident
-  reconstruction, yet imperceptible benign source perturbations cross
-  quantization boundaries and decode to semantically different, equally
-  plausible reconstructions. This repository holds the measurements, the
-  conformally certified routing policy, and the pre-registered human
-  adjudication study behind the paper.
+  Small changes to an input image can lead a deterministic generative codec
+  to reconstruct different content. This repository provides encoder-side
+  risk calibration code, per-image measurements, and the protocol and labels
+  from a preregistered human study.
 type: software
 license: MIT
 repository-code: "https://github.com/nkalmykovsk/rate-distortion-risk"
@@ -35,5 +33,5 @@ preferred-citation:
     - family-names: Phan
       given-names: "Anh-Huy"
       affiliation: "Skolkovo Institute of Science and Technology"
-  year: 2026
-  notes: "Under review at IEEE Signal Processing Letters."
+  journal: "IEEE Signal Processing Letters"
+  notes: "Accepted for publication on December 14, 2026."
